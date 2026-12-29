@@ -38,7 +38,7 @@ const limpa=s=>s.replace(/\n/g,'');
 
 // Divide os 25 segundos conforme o tamanho de cada texto.
 function montar(h,op){
-  const c=[{t:op.frase,tipo:'abertura'},...h.cenas.map(t=>({t,tipo:'cena'})),{t:h.versiculo,tipo:'versiculo'},{t:h.fim,tipo:'fim'}];
+  const c=[{t:op.frase,tipo:'abertura'},...h.cenas.map(t=>({t,tipo:'cena'})),...(h.partes||[h.versiculo]).map(t=>({t,tipo:'versiculo'})),{t:h.fim,tipo:'fim'}];
   const p=c.map(x=>({abertura:1.9,cena:1.7,versiculo:2.9,fim:3.1})[x.tipo]+limpa(x.t.ja).length*.085);
   const k=TOTAL/p.reduce((a,b)=>a+b);let t=0;
   c.forEach((x,i)=>{x.i=t;x.d=p[i]*k;t+=x.d;x.img=op.imagens[i%op.imagens.length]});
@@ -79,12 +79,12 @@ function luz(g,t,semente){
   g.save();g.globalCompositeOperation='screen';const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,'rgba(255,190,130,.20)');l.addColorStop(1,'rgba(255,160,90,0)');g.fillStyle=l;g.fillRect(0,0,W,H);g.restore();
 }
 
-const FONTES={mincho:'"Mincho Cartas"',gothic:'"Gothic Cartas"'};
+const FONTES={mincho:'"Mincho Cartas","Mincho Biblia"',gothic:'"Gothic Cartas","Mincho Biblia"'};
 const pequenos='っゃゅょぁぃぅぇぉッャュョァィゥェォ';
 function letra(g,c,x,y,tam,vert){
   if(!vert){g.fillText(c,x,y);return}
   if('、。'.includes(c))g.fillText(c,x+tam*.6,y-tam*.58);
-  else if('「」ー（）…'.includes(c)){g.save();g.translate(x,y);g.rotate(Math.PI/2);g.fillText(c,0,0);g.restore()}
+  else if('「」『』ー―・（）…'.includes(c)){g.save();g.translate(x,y);g.rotate(Math.PI/2);g.fillText(c,0,0);g.restore()}
   else if(pequenos.includes(c))g.fillText(c,x+tam*.1,y-tam*.1);
   else g.fillText(c,x,y);
 }
@@ -149,7 +149,7 @@ async function preparar(cenas,I,t){
   for(const c of cenas){const o=I[c.img];if(!o.em)continue;const u=t-c.i,d=c.d+.6;if(u<0)continue;if(u>d){o.fechar();continue}
     await o.em(Math.floor(u*FPS*Math.min(1,6.45/d)))}
 }
-async function fontes(){await Promise.all(Object.values(FONTES).map(f=>document.fonts.load(`800 40px ${f}`,'あ')))}
+async function fontes(){await Promise.all(['"Mincho Cartas"','"Gothic Cartas"'].map(f=>document.fonts.load(`800 40px ${f}`,'あ')))}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const musicas={};
 const pegaMusica=n=>musicas[n]??=fetch('musica/'+n+'.txt').then(r=>{if(!r.ok)throw new Error('música');return r.text()}).then(t=>t.split(' ')).catch(e=>{delete musicas[n];throw e});
@@ -205,12 +205,34 @@ async function gravarAoVivo(tela,g,h,op,cenas,I,som,avanco,parou){
 }
 
 async function arte(tela,h,op){
-  const im=await (op.imagens[4].startsWith('c:')?fotoCena(op.imagens[4].slice(2)):carregar(op.imagens[4]));await fontes();
+  const fundo=op.fundo||op.imagens[4],im=await (fundo.startsWith('c:')?fotoCena(fundo.slice(2)):carregar(fundo));await fontes();
   tela.width=1080;tela.height=1350;const g=tela.getContext('2d',{alpha:false});
   pintura(g,im,.5,1.12,1.12,0,0,1080,1350);veu(g,1.35,1080,1350);
-  const v=op.estilo!=='forte',m=bloco(g,h.versiculo.ja,{vertical:v,fonte:v?'mincho':'gothic',max:v?96:88,larg:v?820:900,alt:ROSTO.has(op.imagens[4])?520:v?860:720,x:540,y:ROSTO.has(op.imagens[4])?800:590});
+  const v=op.estilo!=='forte',m=bloco(g,h.versiculo.ja,{vertical:v,fonte:v?'mincho':'gothic',max:v?96:88,larg:v?820:900,alt:ROSTO.has(fundo)?520:v?860:720,x:540,y:ROSTO.has(fundo)?800:590});
   linha(g,h.autor,540,Math.max(1130,590+m.alt/2+70),48,1,'mincho');linha(g,h.ref,540,1212,36,.92,'mincho');
   return new Promise(r=>tela.toBlob(r,'image/jpeg',.93));
 }
-window.Motor={video,abre,preparar,arte,quadro,montar,carregar,fontes,TOTAL};
+// Escolhe as quebras de linha que deixam a letra maior. fr = pedaços que não podem ser partidos.
+const semPonto=l=>'、。'.includes(l.at(-1))?l.length-1:l.length;
+// Pedaço muito comprido: parte onde começa uma palavra em kanji, ou no meio se não houver.
+const miudos=f=>{if(f.length<=10)return[f];const k=[...f].map((c,i)=>i).filter(i=>i>1&&i<f.length-2&&/[ぁ-ん、。]/.test(f[i-1])&&/[一-龥ァ-ヶ「]/.test(f[i])),meio=f.length/2;
+  let i=k.sort((a,b)=>Math.abs(a-meio)-Math.abs(b-meio))[0];if(!i){if(f.length<=13)return[f];i=Math.round(meio);while(i<f.length-1&&/[、。」』ーっゃゅょんッャュョン]/.test(f[i]))i++}
+  return[...miudos(f.slice(0,i)),...miudos(f.slice(i))]};
+function quebrar(fr,larg,alt,vert){
+  let melhor;fr=fr.flatMap(miudos);
+  for(let w=5;w<=18;w++){const L=[''];for(const f of fr){if(L.at(-1)&&(L.at(-1)+f).replace(/[、。]$/,'').length>w)L.push(f);else L[L.length-1]+=f}
+    const m=Math.max(...L.map(l=>l.length)),t=vert?Math.min(alt/m/1.08,larg/L.length/1.5):Math.min(larg/m,alt/L.length/1.5);
+    const curta=L.length>1&&L.at(-1).length<3?.9:1;if(!melhor||t*curta>melhor.t)melhor={t:t*curta,ja:L.join('\n')}}
+  return melhor.ja;
+}
+// Tira aspas que ficaram sem par quando o versículo é só um pedaço da fala.
+function aspas(fr){const t=fr.join('\u0001');let r=[...t];for(const[a,b]of['「」','『』']){const p=[];r.forEach((c,i)=>{if(c===a)p.push(i);else if(c===b){if(p.length)p.pop();else r[i]=''}});p.forEach(i=>r[i]='')}
+  return r.join('').split('\u0001').filter(Boolean)}
+// Divide o versículo em 1 a 3 telas, de preferência depois de um ponto ou vírgula.
+function telas(texto,vert){
+  let fr=aspas(texto.split('|'));const n=fr.join('').length,q=n<=50?1:n<=96?2:3,out=[];
+  for(let k=q;k>1;k--){const alvo=fr.join('').length/k;let a=0,m;fr.slice(0,-1).forEach((f,i)=>{a+=f.length;const c=Math.abs(a-alvo)-(/。」?$/.test(f)?12:/[、」]$/.test(f)?7:0);if(!m||c<m.c)m={c,i}});out.push(fr.slice(0,m.i+1));fr=fr.slice(m.i+1)}
+  out.push(fr);return out.map(f=>quebrar(f,vert?760:840,vert?1080:860,vert));
+}
+window.Motor={telas,quebrar,aspas,video,abre,preparar,arte,quadro,montar,carregar,fontes,TOTAL};
 }

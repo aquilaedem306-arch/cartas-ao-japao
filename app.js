@@ -30,7 +30,7 @@ const botoes={};
 ORDEM.forEach(t=>{const b=el('button',{type:'button',className:'foto',onclick(){escolher(t);$('pedir').scrollIntoView({behavior:'smooth',block:'center'})}},el('span',{},T[t].nome));cartao(b,T[t].capa,/davi|galo/.test(T[t].capa)?'50% 0':'');botoes[t]=b;$(T[t].bom?'bons':'dificeis').append(b)});
 function pintar(){
   $('hoje').setAttribute('aria-pressed',!estado.tema);for(const t in botoes)botoes[t].setAttribute('aria-pressed',t===estado.tema);
-  $('tVideo').setAttribute('aria-pressed',estado.tipo==='video');$('tArte').setAttribute('aria-pressed',estado.tipo==='arte');$('criar').textContent=estado.tipo==='video'?'Criar vídeo':'Criar arte';
+  $('tVideo').setAttribute('aria-pressed',estado.tipo==='video');$('tArte').setAttribute('aria-pressed',estado.tipo==='arte');$('criar').textContent=$('criarVerso').textContent=estado.tipo==='video'?'Criar vídeo':'Criar arte';
   const h=H[proximo().i];$('escolhido').textContent=`${T[h.tema].nome}: ${h.quem}`;
 }
 function escolher(t){estado.tema=t;pintar()}
@@ -41,8 +41,9 @@ function escrever(h,op){
   poe({pt:`“${h.versiculo.pt}” ${h.refPt}`,ja:h.versiculo.ja},'v');if(estado.tipo==='video')poe(h.fim);
   $('legenda').textContent=h.legenda.ja;$('legendaPt').textContent='Em português: '+h.legenda.pt;$('copiar').textContent='Copiar legenda';
 }
-async function criar(){
-  const e=proximo(),meu=++pedido,h=H[e.i],op=variacao(e),v=estado.tipo==='video';let trava;
+let feito=null; // última criação feita com um versículo escolhido
+async function criar(livre){
+  feito=livre?.h?livre:null;const e=feito?{i:0,n:0}:proximo(),meu=++pedido,h=feito?feito.h:H[e.i],op=feito?feito.op:variacao(e),v=estado.tipo==='video';let trava;
   $('filme').pause();$('filme').hidden=$('foto').hidden=true;$('acoes').hidden=$('depois').hidden=true;$('aviso').textContent='';
   const t=$('tela');t.hidden=false;t.width=1080;t.height=v?1920:1350;$('palco').hidden=false;$('andamento').hidden=false;
   const barra=$('barra').firstChild;barra.style.width='0';$('passo').textContent=v?'Criando o vídeo. Deixe esta tela aberta.':'Criando a arte…';
@@ -52,14 +53,14 @@ async function criar(){
     const b=v?await Motor.video(t,h,op,p=>{if(meu===pedido){barra.style.width=p*100+'%';$('passo').textContent=`Criando o vídeo: ${Math.round(p*100)}%. Deixe esta tela aberta.`}},()=>meu!==pedido):await Motor.arte(t,h,op);
     if(meu!==pedido)return;
     if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
-    const ext=b.type.includes('webm')?'webm':v?'mp4':'jpg';arquivo=new File([b],`cartas-${h.tema}-${e.i+1}-${e.n+1}.${ext}`,{type:b.type});
+    const ext=b.type.includes('webm')?'webm':v?'mp4':'jpg';arquivo=new File([b],feito?`cartas-${h.arquivo}.${ext}`:`cartas-${h.tema}-${e.i+1}-${e.n+1}.${ext}`,{type:b.type});
     const m=$(v?'filme':'foto');m.src=url;m.hidden=false;t.hidden=true;if(v)m.play().catch(()=>{});else m.alt=h.versiculo.pt;
     $('andamento').hidden=true;$('acoes').hidden=$('depois').hidden=false;$('salvar').textContent=podeCompartilhar()?'Compartilhar ou salvar':'Salvar no celular';escrever(h,op);
   }catch(x){if(meu!==pedido)return;console.error(x);$('passo').textContent=x.message==='sem gravador'?'Este navegador é antigo e não consegue gravar vídeo. Atualize o Chrome ou o iPhone, ou escolha Arte.':'Não deu certo desta vez. Confira a internet e toque em Criar de novo.'}
   finally{try{trava?.release()}catch{}}
 }
-$('criar').onclick=criar;
-$('outro').onclick=()=>{if(estado.tema){vezes[estado.tema]=(vezes[estado.tema]??0)+1;guardar('cartas-vezes2',vezes)}else extra++;pintar();criar()};
+$('criar').onclick=()=>criar();
+$('outro').onclick=()=>{if(feito){window.Versiculo.variar();return}if(estado.tema){vezes[estado.tema]=(vezes[estado.tema]??0)+1;guardar('cartas-vezes2',vezes)}else extra++;pintar();criar()};
 const podeCompartilhar=()=>{try{return self===top&&!!navigator.canShare?.({files:[arquivo]})}catch{return false}};
 $('salvar').onclick=async()=>{
   const a=$('aviso');a.textContent='';
@@ -74,4 +75,5 @@ $('copiar').onclick=()=>copia($('copiar'),$('legenda').textContent);
 FRASES.forEach(f=>{const b=el('button',{type:'button',textContent:'Copiar'});b.onclick=()=>copia(b,f.ja);$('frases').append(el('div',{className:'resp'},el('div',{},f.pt,el('small',{lang:'ja',textContent:f.ja})),b))});
 CREDITOS.forEach(c=>$('creditos').append(el('li',{textContent:c})));
 pintar();
+window.Cartas={criar,estado,pintar,el,$};
 }

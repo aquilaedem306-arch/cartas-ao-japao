@@ -42,13 +42,14 @@ header h1{font-size:32px}header p{margin-top:4px;color:#d5e5e1}
 .tipo [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0e3f3a40}
 .forte{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--sol);color:#fff;font-size:22px;font-weight:700;padding:10px 16px}
 .forte:active{background:var(--solo)}
-#escolhido{text-align:center;margin-top:12px;color:var(--mute)}
+#escolhido{text-align:center;margin:12px 0 18px;color:var(--mute)}
 .leve{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--pinho);color:var(--pinho);font-weight:700;padding:8px 14px}
 </style>
 <section class="faixa" id="pedir">
 <div class="tipo" role="group" aria-label="O que criar"><button id="tVideo" aria-pressed="true">Vídeo</button><button id="tArte" aria-pressed="false">Arte</button></div>
 <button class="forte" id="criar">Criar vídeo</button>
 <p id="escolhido"></p>
+<button class="leve" id="abrirBiblia">Escolher um versículo da Bíblia</button>
 </section>
 
 <style>
@@ -87,6 +88,38 @@ header h1{font-size:32px}header p{margin-top:4px;color:#d5e5e1}
 .temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .temas button{grid-column:span 2;aspect-ratio:3/4}.temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
 </style>
+<style>
+#biblia{background:var(--nevoa)}#biblia h2+p{margin:8px 0 14px}
+#biblia label{display:block;font-weight:700;margin-bottom:6px}
+#biblia input[type=search],#biblia select{width:100%;min-height:54px;font:inherit;color:inherit;background:#fff;border:2px solid var(--pinho);border-radius:12px;padding:8px 12px}
+.busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}.busca button{background:var(--pinho);color:#fff;border-radius:12px;font-weight:700;padding:0 18px}
+.lugar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+#lista{list-style:none;margin:14px -18px 0;padding:0;max-height:62vh;overflow-y:auto;background:#fff;border-block:1px solid #c9d5d2}
+#lista button{display:block;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid #dfe8e6}
+#lista b{color:var(--sol);margin-right:6px}#lista button:disabled{color:var(--mute)}#lista small{display:block;font-size:16px}
+#dizer{margin-top:14px}
+#montagem blockquote{margin:12px 0;font-size:21px;line-height:1.4}#montagem blockquote small{display:block;color:var(--mute);font-size:17px;margin-top:6px}
+#montagem h3{font-size:19px;margin:20px 0 8px}
+.para{display:grid;grid-template-columns:1fr 1fr;gap:8px}.para button,.frase button{background:#fff;border-radius:12px;padding:10px 14px;text-align:left;border:2px solid #fff}
+.para [aria-pressed=true],.frase [aria-pressed=true]{border-color:var(--sol);font-weight:700}
+.frase{display:grid;gap:8px;margin-bottom:18px}#montagem .leve{margin-top:12px}
+</style>
+<section class="faixa" id="biblia" hidden>
+<div id="procura">
+<h2>Escolher um versículo</h2><p>Você lê em português. O vídeo sai em japonês.</p>
+<form id="buscar"><label for="termo">Procurar palavra ou referência</label><div class="busca"><input type="search" id="termo" placeholder="paz ou João 3:16" autocomplete="off" enterkeyhint="search"><button>Buscar</button></div></form>
+<div class="lugar"><div><label for="livro">Livro</label><select id="livro"></select></div><div><label for="cap">Capítulo</label><select id="cap"></select></div></div>
+<p id="dizer" role="status"></p><ul id="lista"></ul>
+</div>
+<div id="montagem" hidden>
+<h2>Seu versículo</h2><blockquote id="verso"></blockquote>
+<p>Leia com calma: um trecho solto pode soar duro para quem não conhece a história.</p>
+<button class="leve" id="juntar"></button>
+<h3>Para quem é este vídeo?</h3><div class="para" id="para" role="group" aria-label="Para quem é"></div>
+<h3>Frase que abre o vídeo</h3><div class="frase" id="frase" role="group" aria-label="Frase que abre o vídeo"></div>
+<button class="forte" id="criarVerso">Criar vídeo</button><button class="leve" id="trocar">Trocar o versículo</button>
+</div>
+</section>
 <section class="grupo"><h2>Para dias bons</h2><div class="temas" id="bons" role="group" aria-label="Temas para dias bons"></div></section>
 <section class="grupo"><h2>Para dias difíceis</h2><div class="temas" id="dificeis" role="group" aria-label="Temas para dias difíceis"></div></section>
 
@@ -107,12 +140,14 @@ details ul{padding-left:20px;font-size:16px;overflow-wrap:anywhere}
 <p>Se alguém corrigir o japonês num comentário, agradeça e avise quem cuida do site.</p>
 <p>Se alguém disser que quer morrer ou se machucar, responda com a frase de ajuda e não tente aconselhar sozinho.</p></details>
 <details><summary>De onde vêm as imagens e os textos</summary>
-<p>Versículos: Bíblia japonesa, tradução Kougo-yaku de 1955. As músicas foram compostas para este site. Cenas reais: Mixkit (Stock Video Free License). As pinturas são de domínio público:</p><ul id="creditos"></ul></details>
+<p>Versículos em japonês: Bíblia Kougo-yaku de 1955. Em português: Bíblia Portuguesa Mundial. As duas são de domínio público. As músicas foram compostas para este site. Cenas reais: Mixkit (Stock Video Free License). As pinturas são de domínio público:</p><ul id="creditos"></ul></details>
 </section>
 </main>
 <script src="mp4-muxer.js"></script>
-<script src="historias.js?v=2"></script>
-<script src="motor.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="historias.js?v=3"></script>
+<script src="livros.js?v=3"></script>
+<script src="motor.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="biblia.js?v=3"></script>
 </body>
 </html>
