@@ -25,9 +25,9 @@ main{max-width:560px;margin:auto}
 <style>
 .troca{display:flex;align-items:center;justify-content:center;gap:16px;min-height:76px;background:var(--pinho);color:#b9d0ca;text-decoration:none;font-weight:700;font-size:21px;-webkit-tap-highlight-color:transparent}
 .troca span{flex:1;transition:color .2s}.troca span:first-child{text-align:right}.troca .aqui{color:#fff}
-.troca i{position:relative;flex:none;width:92px;height:50px;border-radius:25px;background:#c9271a;box-shadow:inset 0 0 0 2px #ffffff59;transition:background .25s}
-.troca svg{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;box-shadow:0 2px 6px #0007;transition:transform .25s ease-out,opacity .25s}
-.troca .br{opacity:0}.troca.liga i{background:#1f9d55}.troca.liga svg{transform:translateX(42px)}.troca.liga .br{opacity:1}
+.troca i{position:relative;flex:none;width:96px;height:54px;border-radius:27px;background:#e23a2b;box-shadow:inset 2px 2px 0 #b52718;transition:background .25s,box-shadow .25s}
+.troca i::before{content:"";position:absolute;top:4.5px;left:4.5px;width:45px;height:45px;border-radius:50%;background:#fff;box-shadow:1px 2px 0 #b52718;transition:transform .25s ease-out,box-shadow .25s}
+.troca.liga i{background:#6dcb3c;box-shadow:inset 2px 2px 0 #47a32f}.troca.liga i::before{transform:translateX(42px);box-shadow:1px 2px 0 #47a32f}
 header{padding:18px 18px 6px}header h1{font-size:32px}header p{margin-top:4px;color:var(--mute)}
 #dia{padding:14px 18px 26px}
 .vitrine{position:relative;width:min(72%,300px);margin:0 auto 16px;border-radius:18px;overflow:hidden;background:#24322f;aspect-ratio:9/16}
@@ -49,7 +49,7 @@ h3{font-size:20px;margin:26px 0 10px;line-height:1.2}
 #leitura{border-left:0;margin:0 0 6px}#leitura p{font-size:22px;line-height:1.4;margin-bottom:12px}#leitura .q{font-size:26px;font-weight:700;line-height:1.25}#leitura .v{background:var(--nevoa);border-radius:14px;padding:14px 16px}#leitura .v b{display:block;margin-top:6px;font-size:18px}
 #vozaviso{margin-top:10px;font-size:17px;color:var(--mute)}
 </style>
-<a class="troca liga" id="troca" href="index.html" aria-label="Está no Brasil. Mudar para o Japão"><span>Japão</span><i aria-hidden="true"><svg class="jp" viewBox="0 0 40 40"><path fill="#fff" d="M0 0h40v40H0z"/><circle cx="20" cy="20" r="10" fill="#c9271a"/></svg><svg class="br" viewBox="0 0 40 40"><path fill="#1a8f4a" d="M0 0h40v40H0z"/><path fill="#ffd42e" d="M20 6l16 14-16 14L4 20z"/><circle cx="20" cy="20" r="7" fill="#1d3f94"/></svg></i><span class="aqui">Brasil</span></a>
+<a class="troca liga" id="troca" href="index.html" aria-label="Está no Brasil. Mudar para o Japão"><span>Japão</span><i aria-hidden="true"></i><span class="aqui">Brasil</span></a>
 <script>
 {const t=document.getElementById('troca'),aqui=t.classList.contains('liga');
 const poe=v=>{t.classList.toggle('liga',v);t.firstElementChild.classList.toggle('aqui',!v);t.lastElementChild.classList.toggle('aqui',v)};
