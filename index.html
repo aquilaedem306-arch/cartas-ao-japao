@@ -26,107 +26,105 @@ main{max-width:560px;margin:auto}
 .abas{display:grid;grid-template-columns:1fr 1fr;background:var(--pinho);padding:10px 14px 0;gap:6px}
 .abas a{min-height:50px;display:grid;place-items:center;color:#d5e5e1;text-decoration:none;font-weight:700;font-size:20px;border-radius:12px 12px 0 0}
 .abas [aria-current]{background:#fff;color:var(--pinho)}
-header{background:#fff;color:var(--ink);padding:18px 18px 14px}
-header h1{font-size:32px}header p{margin-top:4px;color:var(--mute)}
+header{padding:18px 18px 6px}header h1{font-size:32px}header p{margin-top:4px;color:var(--mute)}
+#dia{padding:14px 18px 26px}
+.forte{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--sol);color:#fff;font-size:22px;font-weight:700;padding:10px 16px}
+.forte:active{background:var(--solo)}
+.leve{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--pinho);color:var(--pinho);font-weight:700;padding:8px 14px}
+#meu .leve{margin-top:12px}
+.vozes,.cinco{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{background:#fff;border:2px solid #c9d5d2;border-radius:12px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.2}
+.op small{display:block;font-weight:400;color:var(--mute);font-size:16px;margin-top:3px}
+.op[aria-pressed=true]{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
+.porta{margin-top:14px;text-align:left;padding:20px 18px}.porta b{display:block;font-size:24px;line-height:1.2}.porta small{display:block;font-size:18px;font-weight:400;margin-top:6px}
+#leitura{border-left:0;margin:0 0 6px}#leitura p{font-size:22px;line-height:1.4;margin-bottom:12px}#leitura .q{font-size:26px;font-weight:700;line-height:1.25}#leitura .v{background:var(--nevoa);border-radius:14px;padding:14px 16px}#leitura .v b{display:block;margin-top:6px;font-size:18px}
+#meu,#final{padding:18px 18px 28px}#meu h2:focus,#final h2:focus{outline:none}.passo>p{margin:4px 0 16px;color:var(--mute)}
+#trilho{margin-bottom:18px}#onde{font-weight:700;font-size:18px}#linha{height:8px;border-radius:4px;background:var(--nevoa);margin-top:8px;overflow:hidden}#linha i{display:block;height:100%;width:0;background:var(--sol)}
+.pes{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:10px}.pes.so{grid-template-columns:1fr}.pes button{margin:0;min-height:60px}.pes .falta{background:#c9d5d2;color:var(--ink)}
+.sair{display:block;margin:6px auto 0;min-height:48px;padding:0 14px;text-decoration:underline;color:var(--mute)}
+#lista{margin:0 0 18px}#lista div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #c9d5d2}#lista dt{color:var(--mute)}#lista dd{margin:0;font-weight:700}
+.temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.temas button{grid-column:span 2;aspect-ratio:3/4}.temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
 .foto{position:relative;padding:0;overflow:hidden;color:#fff;background:#24322f center/cover;text-align:left}
 .foto::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06100ee6)}
 .foto span{position:absolute;inset:auto 12px 11px;font-weight:700;font-size:20px;line-height:1.1}
 .foto small{display:block;font-weight:400;font-size:15px;margin-top:3px}
 .foto[aria-pressed=true]{box-shadow:inset 0 0 0 6px var(--sol)}
 .foto[aria-pressed=true]::after{content:"";position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M8 15.5l5 5 9.500-11' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E")}
-#hoje{display:block;width:100%;aspect-ratio:16/11}#hoje span{font-size:32px;inset:auto 18px 16px}#hoje small{font-size:18px}
-</style>
-<nav class="abas" aria-label="País"><a href="index.html" aria-current="page">Japão</a><a href="brasil.html">Brasil</a></nav>
-<header><h1>Cartas ao Japão</h1><p id="data"></p></header>
-<button class="foto" id="hoje" aria-pressed="true"><span>Vídeo de hoje<small></small></span></button>
-
-<style>
-.tipo{display:grid;grid-template-columns:1fr 1fr;background:var(--nevoa);border-radius:14px;padding:5px;margin-bottom:14px}
-.tipo button{border-radius:10px;font-weight:700}
-.tipo [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0e3f3a40}
-.forte{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--sol);color:#fff;font-size:22px;font-weight:700;padding:10px 16px}
-.forte:active{background:var(--solo)}
-#escolhido{text-align:center;margin:12px 0 18px;color:var(--mute)}
-.leve{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--pinho);color:var(--pinho);font-weight:700;padding:8px 14px}
-</style>
-<section class="faixa" id="pedir">
-<div class="tipo" role="group" aria-label="O que criar"><button id="tVideo" aria-pressed="true">Vídeo</button><button id="tArte" aria-pressed="false">Arte</button></div>
-<button class="forte" id="criar">Criar vídeo</button>
-<p id="escolhido"></p>
-<button class="leve" id="abrirBiblia">Escolher um versículo da Bíblia</button>
-</section>
-
-<style>
+#meu h3{font-size:20px;margin:22px 0 10px;line-height:1.2}#meu .temas .foto span{font-size:18px}
+svg.ti{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.erro{color:var(--solo);font-weight:700;margin-top:10px}.uma{display:grid;gap:8px}#legendaPt{margin-top:14px;font-size:17px}
+[data-p=versiculo] label{display:block;font-weight:700;margin-bottom:6px}
+[data-p=versiculo] input[type=search],[data-p=versiculo] select{width:100%;min-height:54px;font:inherit;color:inherit;background:#fff;border:2px solid var(--pinho);border-radius:12px;padding:8px 12px}
+.busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}.busca button{background:var(--pinho);color:#fff;border-radius:12px;font-weight:700;padding:0 18px}
+.lugar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+#versos{list-style:none;margin:14px -18px 0;padding:0;max-height:44vh;overflow-y:auto;background:#fff;border-block:1px solid #c9d5d2}
+#versos button{display:block;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid #dfe8e6}
+#versos b{color:var(--sol);margin-right:6px}#versos button:disabled{color:var(--mute)}#versos small{display:block;font-size:16px}
+#dizer{margin-top:14px}
+blockquote{margin:12px 0;font-size:21px;line-height:1.4}blockquote small{display:block;color:var(--mute);font-size:17px;margin-top:6px}
+#versos [aria-pressed=true]{background:var(--nevoa);box-shadow:inset 5px 0 0 var(--sol);font-weight:700}
 #palco{background:#07100f;color:#fff;padding:0 0 22px}
-#quadro{position:relative;width:min(100%,calc(78vh*9/16));margin:auto;background:#000}
+#quadro{position:relative;width:min(100%,calc(56vh*9/16));margin:auto;background:#000}
 #quadro canvas,#quadro video,#quadro img{display:block;width:100%;height:auto}
 #andamento{padding:16px 18px 0}
 #barra{height:12px;border-radius:6px;background:#2a3a37;overflow:hidden;margin-top:10px}#barra i{display:block;height:100%;width:0;background:#ff5a45}
 #acoes{padding:18px 18px 0;display:grid;gap:12px}
 #acoes .leve{border-color:#fff;color:#fff}
-#aviso{font-size:17px;color:#dbe7e4}
-</style>
-<section id="palco" hidden>
-<div id="quadro"><canvas id="tela" width="1080" height="1920"></canvas><video id="filme" playsinline controls loop hidden></video><img id="foto" alt="" hidden></div>
-<div id="andamento"><p id="passo" role="status">Criando o vídeo…</p><div id="barra"><i></i></div></div>
-<div id="acoes" hidden><button class="forte" id="salvar">Salvar no celular</button><button class="leve" id="outro">Fazer outro</button><p id="aviso" role="status"></p></div>
-</section>
+#aviso{margin-top:12px;font-weight:700}#acoes p{font-size:20px}#andamento button{margin-top:16px}#andamento .leve{border-color:#fff;color:#fff}
+#onde2{font-weight:700;font-size:18px;margin-bottom:14px}#postar{padding-left:26px;margin:14px 0 20px;font-size:21px;line-height:1.4}#postar li{margin-bottom:12px}
 
-<style>
-#textos{display:grid;gap:14px}
-#falas{list-style:none;margin:0;padding:0}#falas li{padding:12px 0;border-top:1px solid #c9d5d2}
-#falas .v{background:var(--nevoa);margin:0 -18px;padding:16px 18px;font-size:20px;border:0}
-#falas small{display:block;color:var(--mute);font-size:16px}
 .caixa{background:var(--nevoa);padding:12px 16px 16px;border-radius:14px}
 #copiar{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;padding:0 14px;border-radius:12px;background:var(--pinho);color:#fff;font-weight:700}
-#legenda{white-space:pre-wrap;font-size:17px;overflow-wrap:anywhere}
+#legenda{white-space:pre-wrap;font-size:18px;overflow-wrap:anywhere}
 </style>
-<section class="faixa" id="depois" hidden>
-<div id="textos">
-<h2>O que está escrito</h2><ul id="falas"></ul>
-<h2>Legenda para colar</h2><div class="caixa"><button type="button" id="copiar" aria-label="Copiar legenda"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.500"/><path d="M5.500 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.500"/></svg><span role="status">Copiar</span></button><p id="legenda" lang="ja"></p></div><p id="legendaPt"></p>
-</div>
+<nav class="abas" aria-label="País"><a href="index.html" aria-current="page">Japão</a><a href="brasil.html">Brasil</a></nav>
+<header><h1>Cartas ao Japão</h1><p id="data"></p></header>
+<section id="dia">
+<h2>Como você quer criar?</h2>
+<button class="porta forte" id="auto"><b>Post de hoje</b><small>O texto já vem pronto. Você só confere.</small></button>
+<button class="porta leve" id="porTema"><b>Escolher um tema</b><small>Alegria, medo, perda, amizade e outros.</small></button>
+<button class="porta leve" id="porVerso"><b>Escolher um versículo</b><small>Você procura na Bíblia em português.</small></button>
 </section>
-
-<style>
-.grupo{padding:4px 0 26px}.grupo h2{padding:0 18px 12px}
-.temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-.temas button{grid-column:span 2;aspect-ratio:3/4}.temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
-</style>
-<style>
-#biblia{background:var(--nevoa)}#biblia h2+p{margin:8px 0 14px}
-#biblia label{display:block;font-weight:700;margin-bottom:6px}
-#biblia input[type=search],#biblia select{width:100%;min-height:54px;font:inherit;color:inherit;background:#fff;border:2px solid var(--pinho);border-radius:12px;padding:8px 12px}
-.busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}.busca button{background:var(--pinho);color:#fff;border-radius:12px;font-weight:700;padding:0 18px}
-.lugar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
-#lista{list-style:none;margin:14px -18px 0;padding:0;max-height:62vh;overflow-y:auto;background:#fff;border-block:1px solid #c9d5d2}
-#lista button{display:block;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid #dfe8e6}
-#lista b{color:var(--sol);margin-right:6px}#lista button:disabled{color:var(--mute)}#lista small{display:block;font-size:16px}
-#dizer{margin-top:14px}
-#montagem blockquote{margin:12px 0;font-size:21px;line-height:1.4}#montagem blockquote small{display:block;color:var(--mute);font-size:17px;margin-top:6px}
-#montagem h3{font-size:19px;margin:20px 0 8px}
-.para{display:grid;grid-template-columns:1fr 1fr;gap:8px}.para button,.frase button{background:#fff;border-radius:12px;padding:10px 14px;text-align:left;border:2px solid #fff}
-.para [aria-pressed=true],.frase [aria-pressed=true]{border-color:var(--sol);font-weight:700}
-.frase{display:grid;gap:8px;margin-bottom:18px}#montagem .leve{margin-top:12px}
-</style>
-<section class="faixa" id="biblia" hidden>
-<div id="procura">
-<h2>Escolher um versículo</h2><p>Você lê em português. O vídeo sai em japonês.</p>
+<section id="meu" hidden>
+<div id="trilho"><p id="onde"></p><div id="linha"><i></i></div></div>
+<div class="passo" data-p="tipo" hidden><h2 tabindex="-1">O que você quer criar?</h2><p>Toque em uma opção.</p>
+<div class="cinco" id="tipos" role="group" aria-label="O que criar"></div></div>
+<div class="passo" data-p="tema" hidden><h2 tabindex="-1">Escolha o tema</h2><p>Pense em quem vai ver o post.</p>
+<h3>Para dias bons</h3><div class="temas" id="bons" role="group" aria-label="Temas para dias bons"></div><h3>Para dias difíceis</h3><div class="temas" id="dificeis" role="group" aria-label="Temas para dias difíceis"></div></div>
+<div class="passo" data-p="ler" hidden><h2 tabindex="-1">Leia o texto do post</h2><p>No post ele sai em japonês. Se não gostar, troque por outro.</p>
+<div id="leitura"></div><button type="button" class="leve" id="trocar">Trocar por outro</button></div>
+<div class="passo" data-p="versiculo" hidden><h2 tabindex="-1">Escolha o versículo</h2><p>Procure e toque no que você quer.</p>
 <form id="buscar"><label for="termo">Procurar palavra ou referência</label><div class="busca"><input type="search" id="termo" placeholder="paz ou João 3:16" autocomplete="off" enterkeyhint="search"><button>Buscar</button></div></form>
 <div class="lugar"><div><label for="livro">Livro</label><select id="livro"></select></div><div><label for="cap">Capítulo</label><select id="cap"></select></div></div>
-<p id="dizer" role="status"></p><ul id="lista"></ul>
+<p id="dizer" role="status"></p><ul id="versos"></ul>
 </div>
-<div id="montagem" hidden>
-<h2>Seu versículo</h2><blockquote id="verso"></blockquote>
-<p>Leia com calma: um trecho solto pode soar duro para quem não conhece a história.</p>
-<button class="leve" id="juntar"></button>
-<h3>Para quem é este vídeo?</h3><div class="para" id="para" role="group" aria-label="Para quem é"></div>
-<h3>Frase que abre o vídeo</h3><div class="frase" id="frase" role="group" aria-label="Frase que abre o vídeo"></div>
-<button class="forte" id="criarVerso">Criar vídeo</button><button class="leve" id="trocar">Trocar o versículo</button>
-</div>
+<div class="passo" data-p="verso" hidden><h2 tabindex="-1">Leia o versículo</h2><p>Um trecho solto pode soar duro para quem não conhece a história.</p>
+<blockquote id="verso"></blockquote><button type="button" class="leve" id="juntar"></button></div>
+<div class="passo" data-p="para" hidden><h2 tabindex="-1">Para quem é este post?</h2><p>Isso muda as imagens e a música.</p>
+<div class="cinco" id="para" role="group" aria-label="Para quem é"></div></div>
+<div class="passo" data-p="frase" hidden><h2 tabindex="-1">Escolha a frase que abre</h2><p>É a primeira coisa que a pessoa lê.</p>
+<div class="uma" id="frase" role="group" aria-label="Frase que abre o vídeo"></div></div>
+<div class="passo" data-p="fim" hidden><h2 tabindex="-1">Tudo pronto</h2><p>Confira as escolhas e crie.</p>
+<dl id="lista"></dl></div>
+<p class="erro" id="falta" role="status"></p>
+<div class="pes" id="pes"><button type="button" class="leve" id="volta">Voltar</button><button type="button" class="forte" id="segue">Próximo</button><button type="button" class="forte" id="criar" hidden>Criar vídeo</button></div>
+<button type="button" class="sair" id="sair">Sair e voltar ao início</button>
 </section>
-<section class="grupo"><h2>Para dias bons</h2><div class="temas" id="bons" role="group" aria-label="Temas para dias bons"></div></section>
-<section class="grupo"><h2>Para dias difíceis</h2><div class="temas" id="dificeis" role="group" aria-label="Temas para dias difíceis"></div></section>
+<section id="palco" hidden>
+<div id="quadro"><canvas id="tela" width="1080" height="1920"></canvas><video id="filme" playsinline controls loop hidden></video><img id="foto" alt="" hidden></div>
+<div id="andamento"><p id="passo" role="status">Criando o vídeo…</p><div id="barra"><i></i></div><button class="forte" id="denovo" hidden>Tentar de novo</button><button class="leve" id="cancela">Cancelar</button></div>
+<div id="acoes" hidden><p id="veja"></p><button class="forte" id="visto">Próximo</button></div>
+</section>
+<section id="final" hidden>
+<p id="onde2"></p>
+<div class="passo" data-r="salvar" hidden><h2 tabindex="-1">Salve no celular</h2><p id="dicasalvar"></p><button class="forte" id="salvar">Salvar no celular</button><p id="aviso" role="status"></p></div>
+<div class="passo" data-r="legenda" hidden><h2 tabindex="-1">Copie a legenda</h2><p>É o texto em japonês que vai embaixo do post. Toque em Copiar.</p><div class="caixa"><button type="button" id="copiar" aria-label="Copiar legenda"><svg class="ti" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg><span role="status">Copiar</span></button><p id="legenda" lang="ja"></p></div><p id="legendaPt"></p></div>
+<div class="passo" data-r="postar" hidden><h2 tabindex="-1">Agora é só postar</h2><ol id="postar"><li>Abra o Instagram do Japão, @furui.tegami.</li><li>Toque no sinal de mais (+).</li><li id="qualpost"></li><li>No espaço da legenda, segure o dedo e toque em Colar.</li><li>Toque em Compartilhar.</li></ol><button class="forte" id="outro">Fazer outro</button></div>
+<p class="erro" id="falta2" role="status"></p>
+<div class="pes"><button type="button" class="leve" id="volta2">Voltar</button><button type="button" class="forte" id="segue2">Próximo</button></div>
+<button type="button" class="sair" id="sair2">Voltar ao início</button>
+</section>
 
 <style>
 details{border-top:1px solid #c9d5d2}details:last-of-type{border-bottom:1px solid #c9d5d2}
@@ -137,10 +135,10 @@ details p,details li{margin-bottom:12px}
 .resp small{color:var(--mute);font-size:16px;display:block}
 details ul{padding-left:20px;font-size:16px;overflow-wrap:anywhere}
 </style>
-<section class="faixa">
+<section class="faixa" id="rodape">
 <details><summary>Frases prontas em japonês</summary><div id="frases"></div></details>
 <details><summary>Dicas antes de postar</summary>
-<p>Poste o “Vídeo de hoje” todos os dias. São 368 vídeos diferentes, um para cada dia do ano. Se um tema segurar mais gente, faça outros dele mais abaixo.</p>
+<p>Faça o “Post de hoje” todos os dias. São 368 vídeos diferentes, um para cada dia do ano. Se um tema segurar mais gente, faça outros em “Escolher um tema”.</p>
 <p>Deixe claro no perfil que as mensagens são da Bíblia. A frase pronta está logo acima.</p>
 <p>Se alguém corrigir o japonês num comentário, agradeça e avise quem cuida do site.</p>
 <p>Se alguém disser que quer morrer ou se machucar, responda com a frase de ajuda e não tente aconselhar sozinho.</p></details>
@@ -152,7 +150,7 @@ details ul{padding-left:20px;font-size:16px;overflow-wrap:anywhere}
 <script src="historias.js?v=3"></script>
 <script src="livros.js?v=3"></script>
 <script src="motor.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script src="biblia.js?v=3"></script>
+<script src="app.js?v=5"></script>
+<script src="biblia.js?v=4"></script>
 </body>
 </html>
