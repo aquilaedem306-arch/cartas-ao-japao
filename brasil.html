@@ -57,7 +57,13 @@ h3{font-size:20px;margin:26px 0 10px;line-height:1.2}
 </section>
 
 <style>
-#meu{background:var(--nevoa)}#meu>p{margin-top:6px}
+#meu{padding:18px 18px 28px}#meu h2:focus{outline:none}.passo>p{margin:4px 0 16px;color:var(--mute)}
+#trilho{margin-bottom:18px}#onde{font-weight:700;font-size:18px}#linha{height:8px;border-radius:4px;background:var(--nevoa);margin-top:8px;overflow:hidden}#linha i{display:block;height:100%;width:0;background:var(--sol)}
+#espia{width:150px;margin:0 auto 16px;border-radius:12px}#espia.grande{width:min(64%,250px)}
+#pes{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:10px}#pes.so{grid-template-columns:1fr}#pes button{margin:0;min-height:60px}#pes .falta{background:#c9d5d2;color:var(--ink)}
+#sair{display:block;margin:6px auto 0;min-height:48px;padding:0 14px;text-decoration:underline;color:var(--mute)}
+#lista{margin:0 0 18px}#lista div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #c9d5d2}#lista dt{color:var(--mute)}#lista dd{margin:0;font-weight:700}
+#gravador li{border:1px solid #c9d5d2}
 #meu label{display:block;font-weight:700;margin:14px 0 6px}
 #meu select,#meu textarea,#meu input[type=text]{width:100%;min-height:54px;font:inherit;color:inherit;background:#fff;border:2px solid var(--pinho);border-radius:12px;padding:10px 12px}
 #meu textarea{display:block;resize:vertical;line-height:1.35}
@@ -74,32 +80,46 @@ svg.ti{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;str
 #gravador ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}#gravador li{background:#fff;border-radius:12px;padding:14px}#gravador p{font-size:22px;line-height:1.35}
 #gravador div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#gravador li button{border:2px solid var(--pinho);border-radius:12px;font-weight:700;color:var(--pinho)}#gravador li button.on{background:var(--sol);border-color:var(--sol);color:#fff}#gravador li button:disabled{border-color:#c9d5d2;color:var(--mute)}
 </style>
-<section class="faixa" id="meu" hidden>
-<h2>Do meu jeito</h2><p>Escolha cada parte. No fim aparece como vai ficar.</p>
-<h3>1. Assunto</h3>
-<div class="tipo" style="background:#fff" role="group" aria-label="De onde vem o texto"><button id="tPronto" aria-pressed="true">Escolher</button><button id="tMeu" aria-pressed="false">Escrever o meu</button></div>
-<div id="prontos"><label for="crenca">Crença</label><select id="crenca"></select><div class="perguntas" id="perguntas" role="group" aria-label="Pergunta"></div>
-<button class="leve" id="mudar" aria-expanded="false">Mudar as frases</button></div>
-<div id="campos" hidden>
+<section id="meu" hidden>
+<div id="trilho"><p id="onde"></p><div id="linha"><i></i></div></div>
+<div class="vitrine" id="espia" hidden><canvas id="mini2" width="540" height="960" role="img" aria-label="Prévia do vídeo"></canvas></div>
+<div class="passo" data-p="tipo" hidden><h2 tabindex="-1">O que você quer criar?</h2><p>Toque em uma opção.</p>
+<div class="cinco" id="tipos" role="group" aria-label="O que criar"></div></div>
+<div class="passo" data-p="origem" hidden><h2 tabindex="-1">De onde vem o texto?</h2><p>Você pode usar uma pergunta pronta ou escrever tudo.</p>
+<div class="cinco" id="origens" role="group" aria-label="De onde vem o texto"></div></div>
+<div class="passo" data-p="assunto" hidden><h2 tabindex="-1">Escolha a pergunta</h2><p>Primeiro a crença, depois a pergunta.</p>
+<div><label for="crenca">Crença</label><select id="crenca"></select><div class="perguntas" id="perguntas" role="group" aria-label="Pergunta"></div>
+</div></div>
+<div class="passo" data-p="frases" hidden><h2 tabindex="-1">Confira as frases</h2><p>Mude o que quiser. O quadradinho ao lado troca o desenho.</p>
 <label for="cq">Pergunta que abre o vídeo</label><textarea id="cq" rows="2" maxlength="80"></textarea>
 <label for="c0">Primeira frase</label><div class="comdes"><button type="button" data-i="0" aria-label="Trocar o desenho da primeira frase"></button><textarea id="c0" rows="2" maxlength="110"></textarea></div>
 <label for="c1">Segunda frase</label><div class="comdes"><button type="button" data-i="1" aria-label="Trocar o desenho da segunda frase"></button><textarea id="c1" rows="2" maxlength="110"></textarea></div>
 <label for="c2">Terceira frase</label><div class="comdes"><button type="button" data-i="2" aria-label="Trocar o desenho da terceira frase"></button><textarea id="c2" rows="2" maxlength="110"></textarea></div>
 <label for="cr">Versículo</label><input type="text" id="cr" placeholder="João 3:16" autocomplete="off"><p class="erro" id="erroref" role="status"></p>
 <label for="cv">Texto do versículo</label><textarea id="cv" rows="3" maxlength="190"></textarea>
-<div id="soquiz"><label for="o0">Quiz: resposta certa</label><input type="text" id="o0" maxlength="40" autocomplete="off"><label for="o1">Quiz: outras duas opções</label><input type="text" id="o1" maxlength="40" autocomplete="off"><input type="text" id="o2" maxlength="40" autocomplete="off" aria-label="Terceira opção do quiz" style="margin-top:8px"></div>
-<div id="somito"><label for="cm">O que muita gente pensa</label><input type="text" id="cm" maxlength="70" autocomplete="off"></div>
 <label for="cc">Frase final</label><textarea id="cc" rows="2" maxlength="90"></textarea>
 </div>
-<h3>2. Jeito do vídeo</h3><div class="fmt" id="formatos" role="group" aria-label="Jeito do vídeo"></div>
-<h3>3. Cores</h3><div class="cores" id="cores" role="group" aria-label="Cores"></div>
-<h3>4. Fundo</h3><div class="cinco" id="fundos" role="group" aria-label="Fundo"></div>
-<h3>5. Música</h3><div class="cinco" id="musicas" role="group" aria-label="Música"></div>
-<div id="lugarvoz"></div>
-<div id="gravador" hidden><h3>Grave cada frase</h3><p style="font-size:18px">Toque em Gravar, leia em voz alta e toque em Parar.</p><ol id="takes"></ol></div>
-<h3>Assim vai ficar</h3><div class="vitrine" style="margin-bottom:0"><canvas id="mini2" width="540" height="960" role="img" aria-label="Prévia do vídeo"></canvas></div>
+<div class="passo" data-p="formato" hidden><h2 tabindex="-1">Escolha o jeito</h2><p>É como o texto aparece na tela.</p>
+<div class="fmt" id="formatos" role="group" aria-label="Jeito do vídeo"></div>
+<div id="soquiz"><label for="o0">Quiz: resposta certa</label><input type="text" id="o0" maxlength="40" autocomplete="off"><label for="o1">Quiz: outras duas opções</label><input type="text" id="o1" maxlength="40" autocomplete="off"><input type="text" id="o2" maxlength="40" autocomplete="off" aria-label="Terceira opção do quiz" style="margin-top:8px"></div>
+<div id="somito"><label for="cm">O que muita gente pensa</label><input type="text" id="cm" maxlength="70" autocomplete="off"></div>
+</div>
+<div class="passo" data-p="cor" hidden><h2 tabindex="-1">Escolha as cores</h2><p>A prévia mostra como fica.</p>
+<div class="cores" id="cores" role="group" aria-label="Cores"></div></div>
+<div class="passo" data-p="fundo" hidden><h2 tabindex="-1">Escolha o fundo</h2><p>É o que aparece atrás do texto.</p>
+<div class="cinco" id="fundos" role="group" aria-label="Fundo"></div></div>
+<div class="passo" data-p="musica" hidden><h2 tabindex="-1">Escolha a música</h2><p>Ela toca baixinho atrás da voz.</p>
+<div class="cinco" id="musicas" role="group" aria-label="Música"></div></div>
+<div class="passo" data-p="voz" hidden><h2 tabindex="-1">Escolha a voz</h2><p>É quem lê as frases.</p>
+<div id="lugarvoz"></div></div>
+<div class="passo" data-p="gravar" hidden><h2 tabindex="-1">Grave cada frase</h2><p>Toque em Gravar, leia em voz alta e toque em Parar.</p>
+<div id="gravador"><ol id="takes"></ol></div>
+</div>
+<div class="passo" data-p="fim" hidden><h2 tabindex="-1">Tudo pronto</h2><p>Confira as escolhas e crie.</p>
+<dl id="lista"></dl><button class="forte" id="criar2">Criar vídeo</button></div>
 <p class="erro" id="falta" role="status"></p>
-<button class="forte" id="criar2" style="margin-top:22px">Criar vídeo</button>
+<div id="pes"><button type="button" class="leve" id="volta">Voltar</button><button type="button" class="forte" id="segue">Próximo</button></div>
+<button type="button" id="sair">Sair e voltar ao início</button>
 </section>
 
 <style>
@@ -130,7 +150,7 @@ details{border-top:1px solid #c9d5d2}details:last-of-type{border-bottom:1px soli
 summary{padding:16px 0;font-weight:700;font-size:20px;cursor:pointer}
 details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:20px;line-height:1.2}details dl{margin:0 0 18px}details dt{font-weight:700}details dd{margin:4px 0}
 </style>
-<section class="faixa">
+<section class="faixa" id="rodape">
 <details><summary>Dicas antes de postar</summary>
 <p>Use uma conta só para este conteúdo. A conta do Japão fica separada.</p>
 <p>Poste o vídeo do dia. São 365 dias sem repetir o mesmo vídeo: 196 perguntas, e cada uma volta meses depois em outro formato.</p>
@@ -150,6 +170,6 @@ details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:2
 <script src="livros.js?v=3"></script>
 <script src="brasil/conteudo.js?v=1"></script>
 <script src="brasil/estudio.js?v=1"></script>
-<script src="brasil/app.js?v=1"></script>
+<script src="brasil/app.js?v=2"></script>
 </body>
 </html>
