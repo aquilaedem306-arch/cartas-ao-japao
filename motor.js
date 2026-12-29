@@ -234,5 +234,5 @@ function telas(texto,vert){
   for(let k=q;k>1;k--){const alvo=fr.join('').length/k;let a=0,m;fr.slice(0,-1).forEach((f,i)=>{a+=f.length;const c=Math.abs(a-alvo)-(/。」?$/.test(f)?12:/[、」]$/.test(f)?7:0);if(!m||c<m.c)m={c,i}});out.push(fr.slice(0,m.i+1));fr=fr.slice(m.i+1)}
   out.push(fr);return out.map(f=>quebrar(f,vert?760:840,vert?1080:860,vert));
 }
-window.Motor={telas,quebrar,aspas,video,abre,preparar,arte,quadro,montar,carregar,fontes,TOTAL};
+window.Motor={abre,escolheCodec,telas,quebrar,aspas,video,abre,preparar,arte,quadro,montar,carregar,fontes,TOTAL};
 }

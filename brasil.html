@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 perguntas | Brasil</title>
+<meta name="description" content="Cria vídeos e artes para o Instagram brasileiro com as 28 crenças adventistas, com voz, no próprio celular.">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#0e3f3a">
+<link rel="stylesheet" href="fontes.css?v=2">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17211f;--mute:#53605d;--sol:#d92f1c;--solo:#a92010;--pinho:#0e3f3a;--nevoa:#e7efed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Atkinson,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.12;font-weight:700}h2{font-size:25px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+main{max-width:560px;margin:auto}
+.faixa{padding:26px 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.abas{display:grid;grid-template-columns:1fr 1fr;background:var(--pinho);padding:10px 14px 0;gap:6px}
+.abas a{min-height:50px;display:grid;place-items:center;color:#d5e5e1;text-decoration:none;font-weight:700;font-size:20px;border-radius:12px 12px 0 0}
+.abas [aria-current]{background:#fff;color:var(--pinho)}
+header{padding:18px 18px 6px}header h1{font-size:32px}header p{margin-top:4px;color:var(--mute)}
+#dia{padding:14px 18px 26px}
+.vitrine{position:relative;width:min(72%,300px);margin:0 auto 16px;border-radius:18px;overflow:hidden;background:#24322f;aspect-ratio:9/16}
+.vitrine canvas{display:block;width:100%;height:100%;object-fit:cover}
+#resumo{text-align:center;margin-bottom:14px}#resumo b{display:block;font-size:22px;line-height:1.25}
+.tipo{display:grid;grid-template-columns:1fr 1fr;background:var(--nevoa);border-radius:14px;padding:5px;margin-bottom:14px}
+.tipo button{border-radius:10px;font-weight:700}
+.tipo [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0e3f3a40}
+.forte{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--sol);color:#fff;font-size:22px;font-weight:700;padding:10px 16px}
+.forte:active{background:var(--solo)}
+.leve{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--pinho);color:var(--pinho);font-weight:700;padding:8px 14px}
+#dia .leve,#meu .leve{margin-top:12px}
+h3{font-size:20px;margin:26px 0 10px;line-height:1.2}
+.vozes,.cinco{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{background:#fff;border:2px solid #c9d5d2;border-radius:12px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.2}
+.op small{display:block;font-weight:400;color:var(--mute);font-size:16px;margin-top:3px}
+.op[aria-pressed=true]{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
+#vozaviso{margin-top:10px;font-size:17px;color:var(--mute)}
+</style>
+<nav class="abas" aria-label="País"><a href="index.html">Japão</a><a href="brasil.html" aria-current="page">Brasil</a></nav>
+<header><h1>28 perguntas</h1><p>Vídeos para o Instagram do Brasil</p></header>
+<section id="dia">
+<div class="vitrine"><canvas id="mini" width="1080" height="1920" role="img" aria-label="Prévia do vídeo"></canvas></div>
+<p id="resumo"></p>
+<div class="tipo" role="group" aria-label="O que criar"><button id="tVideo" aria-pressed="true">Vídeo</button><button id="tArte" aria-pressed="false">Arte</button></div>
+<button class="forte" id="criar">Criar vídeo</button>
+<button class="leve" id="abrir">Montar do meu jeito</button>
+<div id="escolhavoz"><h3>Voz do vídeo</h3><div class="vozes" id="vozes" role="group" aria-label="Voz do vídeo"></div><p id="vozaviso"></p></div>
+</section>
+
+<style>
+#meu{background:var(--nevoa)}#meu>p{margin-top:6px}
+#meu label{display:block;font-weight:700;margin:14px 0 6px}
+#meu select,#meu textarea,#meu input[type=text]{width:100%;min-height:54px;font:inherit;color:inherit;background:#fff;border:2px solid var(--pinho);border-radius:12px;padding:10px 12px}
+#meu textarea{display:block;resize:vertical;line-height:1.35}
+.perguntas{display:grid;gap:8px;margin-top:10px}
+.comdes{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;align-items:stretch}
+.comdes button{background:#fff;border:2px solid var(--pinho);border-radius:12px;display:grid;place-items:center;padding:0}
+svg.ti{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fmt .op svg{margin-bottom:6px;color:var(--sol)}
+.cores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cores .op{padding:0;overflow:hidden;font-size:17px}.cores i{display:flex;height:46px;align-items:center;justify-content:center;gap:6px}.cores i::before,.cores i::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--a)}.cores i::after{background:var(--b)}.cores span{display:block;padding:8px 10px}
+#desenhos{border:0;padding:0;width:min(94vw,540px);max-height:80vh;border-radius:16px;overflow:auto}#desenhos::backdrop{background:#000a}#desenhos h2{padding:18px 18px 10px}
+#grade{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 12px 12px}#grade button{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;padding:0}#grade button:active{background:var(--nevoa)}
+#fechar{position:sticky;bottom:0;width:100%;background:var(--pinho);color:#fff;font-weight:700;min-height:56px}
+.erro{color:var(--solo);font-weight:700;margin-top:10px}
+#gravador ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}#gravador li{background:#fff;border-radius:12px;padding:14px}#gravador p{font-size:22px;line-height:1.35}
+#gravador div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#gravador li button{border:2px solid var(--pinho);border-radius:12px;font-weight:700;color:var(--pinho)}#gravador li button.on{background:var(--sol);border-color:var(--sol);color:#fff}#gravador li button:disabled{border-color:#c9d5d2;color:var(--mute)}
+</style>
+<section class="faixa" id="meu" hidden>
+<h2>Do meu jeito</h2><p>Escolha cada parte. No fim aparece como vai ficar.</p>
+<h3>1. Assunto</h3>
+<div class="tipo" style="background:#fff" role="group" aria-label="De onde vem o texto"><button id="tPronto" aria-pressed="true">Escolher</button><button id="tMeu" aria-pressed="false">Escrever o meu</button></div>
+<div id="prontos"><label for="crenca">Crença</label><select id="crenca"></select><div class="perguntas" id="perguntas" role="group" aria-label="Pergunta"></div>
+<button class="leve" id="mudar" aria-expanded="false">Mudar as frases</button></div>
+<div id="campos" hidden>
+<label for="cq">Pergunta que abre o vídeo</label><textarea id="cq" rows="2" maxlength="80"></textarea>
+<label for="c0">Primeira frase</label><div class="comdes"><button type="button" data-i="0" aria-label="Trocar o desenho da primeira frase"></button><textarea id="c0" rows="2" maxlength="110"></textarea></div>
+<label for="c1">Segunda frase</label><div class="comdes"><button type="button" data-i="1" aria-label="Trocar o desenho da segunda frase"></button><textarea id="c1" rows="2" maxlength="110"></textarea></div>
+<label for="c2">Terceira frase</label><div class="comdes"><button type="button" data-i="2" aria-label="Trocar o desenho da terceira frase"></button><textarea id="c2" rows="2" maxlength="110"></textarea></div>
+<label for="cr">Versículo</label><input type="text" id="cr" placeholder="João 3:16" autocomplete="off"><p class="erro" id="erroref" role="status"></p>
+<label for="cv">Texto do versículo</label><textarea id="cv" rows="3" maxlength="190"></textarea>
+<div id="soquiz"><label for="o0">Quiz: resposta certa</label><input type="text" id="o0" maxlength="40" autocomplete="off"><label for="o1">Quiz: outras duas opções</label><input type="text" id="o1" maxlength="40" autocomplete="off"><input type="text" id="o2" maxlength="40" autocomplete="off" aria-label="Terceira opção do quiz" style="margin-top:8px"></div>
+<div id="somito"><label for="cm">O que muita gente pensa</label><input type="text" id="cm" maxlength="70" autocomplete="off"></div>
+<label for="cc">Frase final</label><textarea id="cc" rows="2" maxlength="90"></textarea>
+</div>
+<h3>2. Jeito do vídeo</h3><div class="fmt" id="formatos" role="group" aria-label="Jeito do vídeo"></div>
+<h3>3. Cores</h3><div class="cores" id="cores" role="group" aria-label="Cores"></div>
+<h3>4. Fundo</h3><div class="cinco" id="fundos" role="group" aria-label="Fundo"></div>
+<h3>5. Música</h3><div class="cinco" id="musicas" role="group" aria-label="Música"></div>
+<div id="lugarvoz"></div>
+<div id="gravador" hidden><h3>Grave cada frase</h3><p style="font-size:18px">Toque em Gravar, leia em voz alta e toque em Parar.</p><ol id="takes"></ol></div>
+<h3>Assim vai ficar</h3><div class="vitrine" style="margin-bottom:0"><canvas id="mini2" width="540" height="960" role="img" aria-label="Prévia do vídeo"></canvas></div>
+<p class="erro" id="falta" role="status"></p>
+<button class="forte" id="criar2" style="margin-top:22px">Criar vídeo</button>
+</section>
+
+<style>
+#palco{background:#07100f;color:#fff;padding:0 0 22px}
+#quadro{position:relative;width:min(100%,calc(78vh*9/16));margin:auto;background:#000}
+#quadro canvas,#quadro video,#quadro img{display:block;width:100%;height:auto}
+#andamento{padding:16px 18px 0}
+#barra{height:12px;border-radius:6px;background:#2a3a37;overflow:hidden;margin-top:10px}#barra i{display:block;height:100%;width:0;background:#ff5a45}
+#acoes{padding:18px 18px 0;display:grid;gap:12px}
+#acoes .leve{border-color:#fff;color:#fff}
+#aviso{font-size:17px;color:#dbe7e4}
+
+#fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px}#fotos img{width:78%;flex:none;scroll-snap-align:center;border-radius:10px;height:auto}
+#textos{display:grid;gap:14px}
+.caixa{background:var(--nevoa);padding:12px 16px 16px;border-radius:14px}
+#copiar{display:flex;align-items:center;gap:8px;margin:0 0 10px auto;padding:0 14px;border-radius:12px;background:var(--pinho);color:#fff;font-weight:700}
+#legenda{white-space:pre-wrap;font-size:18px;overflow-wrap:anywhere}
+</style>
+<section id="palco" hidden>
+<div id="quadro"><canvas id="tela" width="1080" height="1920"></canvas><video id="filme" playsinline controls loop hidden></video></div><div id="fotos" hidden></div>
+<div id="andamento"><p id="passo" role="status">Criando o vídeo…</p><div id="barra"><i></i></div></div>
+<div id="acoes" hidden><button class="forte" id="salvar">Salvar no celular</button><button class="leve" id="outro">Fazer outro</button><p id="aviso" role="status"></p></div>
+</section>
+<section class="faixa" id="depois" hidden><div id="textos"><h2>Legenda para colar</h2><div class="caixa"><button type="button" id="copiar" aria-label="Copiar legenda"><svg class="ti" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg><span role="status">Copiar</span></button><p id="legenda"></p></div></div></section>
+
+<style>
+details{border-top:1px solid #c9d5d2}details:last-of-type{border-bottom:1px solid #c9d5d2}
+summary{padding:16px 0;font-weight:700;font-size:20px;cursor:pointer}
+details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:20px;line-height:1.2}details dl{margin:0 0 18px}details dt{font-weight:700}details dd{margin:4px 0}
+</style>
+<section class="faixa">
+<details><summary>Dicas antes de postar</summary>
+<p>Use uma conta só para este conteúdo. A conta do Japão fica separada.</p>
+<p>Poste o vídeo do dia. São 365 dias sem repetir o mesmo vídeo: 196 perguntas, e cada uma volta meses depois em outro formato.</p>
+<p>Responda aos comentários com calma. Se alguém discordar, agradeça e mostre o versículo.</p>
+<p>Se alguém disser que quer morrer ou se machucar, não tente aconselhar sozinho. Indique o CVV, telefone 188, que atende de graça a qualquer hora.</p></details>
+<details id="ler"><summary>Ler os 196 roteiros</summary><p>Peça para um pastor revisar antes de começar a postar.</p><div id="todos"></div></details>
+<details><summary>De onde vêm as vozes, as imagens e os textos</summary>
+<p>Os roteiros foram escritos para este site a partir das 28 Crenças Fundamentais. Este não é um site oficial da Igreja Adventista do Sétimo Dia.</p>
+<p>Versículos: Bíblia Portuguesa Mundial, em domínio público.</p>
+<p>Vozes: Cadu, Jeff e Faber (Piper, gravações CC0) e Dora e Alex (Kokoro, licença Apache 2.0). A fala é gerada no próprio celular por um programa de voz sintética.</p>
+<p>Desenhos: Tabler Icons (MIT). Cenas: Mixkit (Stock Video Free License). Pinturas em domínio público (The Met e Cleveland Museum of Art). Letras: Bricolage Grotesque, Shantell Sans, Anton e Atkinson Hyperlegible (OFL). Som: codificador AAC do Mediabunny com FFmpeg (MPL 2.0 e LGPL 2.1). A música é criada pelo site.</p></details>
+</section>
+<dialog id="desenhos" aria-label="Escolher um desenho"><h2>Escolha um desenho</h2><div id="grade"></div><button id="fechar">Fechar</button></dialog>
+</main>
+<script src="mp4-muxer.js"></script>
+<script src="motor.js?v=4"></script>
+<script src="livros.js?v=3"></script>
+<script src="brasil/conteudo.js?v=1"></script>
+<script src="brasil/estudio.js?v=1"></script>
+<script src="brasil/app.js?v=1"></script>
+</body>
+</html>
