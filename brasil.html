@@ -43,25 +43,24 @@ h3{font-size:20px;margin:26px 0 10px;line-height:1.2}
 .op{background:#fff;border:2px solid #c9d5d2;border-radius:12px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.2}
 .op small{display:block;font-weight:400;color:var(--mute);font-size:16px;margin-top:3px}
 .op[aria-pressed=true]{border-color:var(--sol);box-shadow:inset 0 0 0 1px var(--sol)}
+.porta{margin-top:14px;text-align:left;padding:20px 18px}.porta b{display:block;font-size:24px;line-height:1.2}.porta small{display:block;font-size:18px;font-weight:400;margin-top:6px}
+#leitura{border-left:0;margin:0 0 6px}#leitura p{font-size:22px;line-height:1.4;margin-bottom:12px}#leitura .q{font-size:26px;font-weight:700;line-height:1.25}#leitura .v{background:var(--nevoa);border-radius:14px;padding:14px 16px}#leitura .v b{display:block;margin-top:6px;font-size:18px}
 #vozaviso{margin-top:10px;font-size:17px;color:var(--mute)}
 </style>
 <nav class="abas" aria-label="País"><a href="index.html">Japão</a><a href="brasil.html" aria-current="page">Brasil</a></nav>
 <header><h1>28 perguntas</h1><p>Vídeos para o Instagram do Brasil</p></header>
 <section id="dia">
-<div class="vitrine"><canvas id="mini" width="1080" height="1920" role="img" aria-label="Prévia do vídeo"></canvas></div>
-<p id="resumo"></p>
-<div class="tipo" role="group" aria-label="O que criar"><button id="tVideo" aria-pressed="true">Vídeo</button><button id="tArte" aria-pressed="false">Arte</button></div>
-<button class="forte" id="criar">Criar vídeo</button>
-<button class="leve" id="abrir">Montar do meu jeito</button>
-<div id="escolhavoz"><h3>Voz do vídeo</h3><div class="vozes" id="vozes" role="group" aria-label="Voz do vídeo"></div><p id="vozaviso"></p></div>
+<h2>Como você quer criar?</h2>
+<button class="porta forte" id="auto"><b>Post de hoje</b><small>O texto já vem pronto. Você só confere.</small></button>
+<button class="porta leve" id="abrir"><b>Montar do meu jeito</b><small>Você escolhe cada parte ou escreve o texto.</small></button>
 </section>
 
 <style>
-#meu{padding:18px 18px 28px}#meu h2:focus{outline:none}.passo>p{margin:4px 0 16px;color:var(--mute)}
+#meu,#final{padding:18px 18px 28px}#meu h2:focus,#final h2:focus{outline:none}.passo>p{margin:4px 0 16px;color:var(--mute)}
 #trilho{margin-bottom:18px}#onde{font-weight:700;font-size:18px}#linha{height:8px;border-radius:4px;background:var(--nevoa);margin-top:8px;overflow:hidden}#linha i{display:block;height:100%;width:0;background:var(--sol)}
-#espia{width:150px;margin:0 auto 16px;border-radius:12px}#espia.grande{width:min(64%,250px)}
-#pes{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:10px}#pes.so{grid-template-columns:1fr}#pes button{margin:0;min-height:60px}#pes .falta{background:#c9d5d2;color:var(--ink)}
-#sair{display:block;margin:6px auto 0;min-height:48px;padding:0 14px;text-decoration:underline;color:var(--mute)}
+#espia{width:150px;margin:0 auto 16px;border-radius:12px}#espia.grande{width:180px}
+.pes{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:10px}.pes.so{grid-template-columns:1fr}.pes button{margin:0;min-height:60px}.pes .falta{background:#c9d5d2;color:var(--ink)}
+.sair{display:block;margin:6px auto 0;min-height:48px;padding:0 14px;text-decoration:underline;color:var(--mute)}
 #lista{margin:0 0 18px}#lista div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #c9d5d2}#lista dt{color:var(--mute)}#lista dd{margin:0;font-weight:700}
 #gravador li{border:1px solid #c9d5d2}
 #meu label{display:block;font-weight:700;margin:14px 0 6px}
@@ -85,6 +84,8 @@ svg.ti{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <div class="vitrine" id="espia" hidden><canvas id="mini2" width="540" height="960" role="img" aria-label="Prévia do vídeo"></canvas></div>
 <div class="passo" data-p="tipo" hidden><h2 tabindex="-1">O que você quer criar?</h2><p>Toque em uma opção.</p>
 <div class="cinco" id="tipos" role="group" aria-label="O que criar"></div></div>
+<div class="passo" data-p="hoje" hidden><h2 tabindex="-1">Leia o texto do post</h2><p>Se não gostar, troque por outro.</p>
+<div id="leitura"></div><button type="button" class="leve" id="trocar">Trocar por outro</button></div>
 <div class="passo" data-p="origem" hidden><h2 tabindex="-1">De onde vem o texto?</h2><p>Você pode usar uma pergunta pronta ou escrever tudo.</p>
 <div class="cinco" id="origens" role="group" aria-label="De onde vem o texto"></div></div>
 <div class="passo" data-p="assunto" hidden><h2 tabindex="-1">Escolha a pergunta</h2><p>Primeiro a crença, depois a pergunta.</p>
@@ -111,26 +112,27 @@ svg.ti{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <div class="passo" data-p="musica" hidden><h2 tabindex="-1">Escolha a música</h2><p>Ela toca baixinho atrás da voz.</p>
 <div class="cinco" id="musicas" role="group" aria-label="Música"></div></div>
 <div class="passo" data-p="voz" hidden><h2 tabindex="-1">Escolha a voz</h2><p>É quem lê as frases.</p>
-<div id="lugarvoz"></div></div>
+<div class="vozes" id="vozes" role="group" aria-label="Voz do vídeo"></div><p id="vozaviso"></p></div>
 <div class="passo" data-p="gravar" hidden><h2 tabindex="-1">Grave cada frase</h2><p>Toque em Gravar, leia em voz alta e toque em Parar.</p>
 <div id="gravador"><ol id="takes"></ol></div>
 </div>
 <div class="passo" data-p="fim" hidden><h2 tabindex="-1">Tudo pronto</h2><p>Confira as escolhas e crie.</p>
-<dl id="lista"></dl><button class="forte" id="criar2">Criar vídeo</button></div>
+<dl id="lista"></dl></div>
 <p class="erro" id="falta" role="status"></p>
-<div id="pes"><button type="button" class="leve" id="volta">Voltar</button><button type="button" class="forte" id="segue">Próximo</button></div>
-<button type="button" id="sair">Sair e voltar ao início</button>
+<div class="pes" id="pes"><button type="button" class="leve" id="volta">Voltar</button><button type="button" class="forte" id="segue">Próximo</button><button type="button" class="forte" id="criar" hidden>Criar vídeo</button></div>
+<button type="button" class="sair" id="sair">Sair e voltar ao início</button>
 </section>
 
 <style>
 #palco{background:#07100f;color:#fff;padding:0 0 22px}
-#quadro{position:relative;width:min(100%,calc(78vh*9/16));margin:auto;background:#000}
+#quadro{position:relative;width:min(100%,calc(56vh*9/16));margin:auto;background:#000}
 #quadro canvas,#quadro video,#quadro img{display:block;width:100%;height:auto}
 #andamento{padding:16px 18px 0}
 #barra{height:12px;border-radius:6px;background:#2a3a37;overflow:hidden;margin-top:10px}#barra i{display:block;height:100%;width:0;background:#ff5a45}
 #acoes{padding:18px 18px 0;display:grid;gap:12px}
 #acoes .leve{border-color:#fff;color:#fff}
-#aviso{font-size:17px;color:#dbe7e4}
+#aviso{margin-top:12px;font-weight:700}#acoes p{font-size:20px}#andamento button{margin-top:16px}#andamento .leve{border-color:#fff;color:#fff}
+#onde2{font-weight:700;font-size:18px;margin-bottom:14px}#postar{padding-left:26px;margin:14px 0 20px;font-size:21px;line-height:1.4}#postar li{margin-bottom:12px}
 
 #fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px}#fotos img{width:78%;flex:none;scroll-snap-align:center;border-radius:10px;height:auto}
 #textos{display:grid;gap:14px}
@@ -140,10 +142,18 @@ svg.ti{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;str
 </style>
 <section id="palco" hidden>
 <div id="quadro"><canvas id="tela" width="1080" height="1920"></canvas><video id="filme" playsinline controls loop hidden></video></div><div id="fotos" hidden></div>
-<div id="andamento"><p id="passo" role="status">Criando o vídeo…</p><div id="barra"><i></i></div></div>
-<div id="acoes" hidden><button class="forte" id="salvar">Salvar no celular</button><button class="leve" id="outro">Fazer outro</button><p id="aviso" role="status"></p></div>
+<div id="andamento"><p id="passo" role="status">Criando o vídeo…</p><div id="barra"><i></i></div><button class="forte" id="denovo" hidden>Tentar de novo</button><button class="leve" id="cancela">Cancelar</button></div>
+<div id="acoes" hidden><p id="veja"></p><button class="forte" id="visto">Próximo</button></div>
 </section>
-<section class="faixa" id="depois" hidden><div id="textos"><h2>Legenda para colar</h2><div class="caixa"><button type="button" id="copiar" aria-label="Copiar legenda"><svg class="ti" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg><span role="status">Copiar</span></button><p id="legenda"></p></div></div></section>
+<section id="final" hidden>
+<p id="onde2"></p>
+<div class="passo" data-r="salvar" hidden><h2 tabindex="-1">Salve no celular</h2><p id="dicasalvar"></p><button class="forte" id="salvar">Salvar no celular</button><p id="aviso" role="status"></p></div>
+<div class="passo" data-r="legenda" hidden><h2 tabindex="-1">Copie a legenda</h2><p>É o texto que vai embaixo do post. Toque em Copiar.</p><div class="caixa"><button type="button" id="copiar" aria-label="Copiar legenda"><svg class="ti" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg><span role="status">Copiar</span></button><p id="legenda"></p></div></div>
+<div class="passo" data-r="postar" hidden><h2 tabindex="-1">Agora é só postar</h2><ol id="postar"><li>Abra o Instagram do Brasil.</li><li>Toque no sinal de mais (+).</li><li id="qualpost"></li><li>No espaço da legenda, segure o dedo e toque em Colar.</li><li>Toque em Compartilhar.</li></ol><button class="forte" id="outro">Fazer outro</button></div>
+<p class="erro" id="falta2" role="status"></p>
+<div class="pes"><button type="button" class="leve" id="volta2">Voltar</button><button type="button" class="forte" id="segue2">Próximo</button></div>
+<button type="button" class="sair" id="sair2">Voltar ao início</button>
+</section>
 
 <style>
 details{border-top:1px solid #c9d5d2}details:last-of-type{border-bottom:1px solid #c9d5d2}
@@ -170,6 +180,6 @@ details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:2
 <script src="livros.js?v=3"></script>
 <script src="brasil/conteudo.js?v=1"></script>
 <script src="brasil/estudio.js?v=1"></script>
-<script src="brasil/app.js?v=2"></script>
+<script src="brasil/app.js?v=3"></script>
 </body>
 </html>
