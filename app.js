@@ -39,7 +39,7 @@ function escrever(h,op){
   const f=$('falas');f.replaceChildren();const poe=(t,c)=>f.append(el('li',{className:c||''},t.pt,el('small',{lang:'ja',textContent:t.ja.replace(/\n/g,'')})));
   if(estado.tipo==='video'){poe(op.frase);h.cenas.forEach(c=>poe(c))}
   poe({pt:`“${h.versiculo.pt}” ${h.refPt}`,ja:h.versiculo.ja},'v');if(estado.tipo==='video')poe(h.fim);
-  $('legenda').textContent=h.legenda.ja;$('legendaPt').textContent='Em português: '+h.legenda.pt;$('copiar').textContent='Copiar legenda';
+  $('legenda').textContent=h.legenda.ja;$('legendaPt').textContent='Em português: '+h.legenda.pt;
 }
 let feito=null; // última criação feita com um versículo escolhido
 async function criar(livre){
@@ -71,7 +71,7 @@ $('salvar').onclick=async()=>{
   }catch(e){if(e.name!=='AbortError')a.textContent='Não foi salvo. Toque de novo para tentar.'}
 };
 const copia=async(b,t)=>{const antes=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Segure o texto para copiar'}setTimeout(()=>b.textContent=antes,2500)};
-$('copiar').onclick=()=>copia($('copiar'),$('legenda').textContent);
+$('copiar').onclick=()=>{const s=$('copiar').querySelector('span');if(s.textContent==='Copiar')copia(s,$('legenda').textContent)};
 FRASES.forEach(f=>{const b=el('button',{type:'button',textContent:'Copiar'});b.onclick=()=>copia(b,f.ja);$('frases').append(el('div',{className:'resp'},el('div',{},f.pt,el('small',{lang:'ja',textContent:f.ja})),b))});
 CREDITOS.forEach(c=>$('creditos').append(el('li',{textContent:c})));
 pintar();
