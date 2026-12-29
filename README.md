@@ -5,7 +5,8 @@ Site para celular que monta vídeos verticais e artes com histórias bíblicas c
 - `historias.js`: textos, versículos, legendas e frases prontas. Para acrescentar uma história, copie um bloco e mude os textos.
 - `motor.js`: desenha os quadros e grava o MP4.
 - `app.js`: botões e telas.
-- `musicas.js`: músicas originais.
+- `musica/`: músicas originais (quadros AAC).
+- `cena/`: cenas reais (Mixkit, Stock Video Free License).
 - `img/`: pinturas em domínio público (The Met e Cleveland Museum of Art, CC0).
 
 Versículos: Bíblia japonesa Kougo-yaku (1955). Letras: Shippori Mincho B1, Zen Kaku Gothic New e Atkinson Hyperlegible (licença OFL). Gravação do MP4: mp4-muxer (licença MIT).

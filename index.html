@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartas ao Japão</title>
-<meta name="claude:search" content="Ferramenta de celular que monta vídeos verticais e artes com histórias bíblicas curtas em japonês, com tradução em português. A pessoa escolhe um tema, toca em Criar, assiste, salva e copia a legenda. Fundo branco, pinturas clássicas grandes e botões vermelhos. Também: gerador de Reels, Shorts e posts cristãos sem IA.">
+<meta name="description" content="Cria vídeos verticais e artes com histórias bíblicas curtas em japonês, com tradução em português. Um vídeo por dia, o ano inteiro.">
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#0e3f3a">
-<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="fontes.css?v=2">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#17211f;--mute:#53605d;--sol:#d92f1c;--solo:#a92010;--pinho:#0e3f3a;--nevoa:#e7efed}
 *{box-sizing:border-box;min-width:0}
@@ -23,22 +23,18 @@ main{max-width:560px;margin:auto}
 <body>
 <main>
 <style>
-header{background:var(--pinho);color:#fff;padding:22px 18px 24px}
-header h1{font-size:34px}header p{margin-top:6px;font-size:18px;color:#d5e5e1}
+header{background:var(--pinho);color:#fff;padding:20px 18px 16px}
+header h1{font-size:32px}header p{margin-top:4px;color:#d5e5e1}
+.foto{position:relative;padding:0;overflow:hidden;color:#fff;background:#24322f center/cover;text-align:left}
+.foto::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06100ee6)}
+.foto span{position:absolute;inset:auto 12px 11px;font-weight:700;font-size:20px;line-height:1.1}
+.foto small{display:block;font-weight:400;font-size:15px;margin-top:3px}
+.foto[aria-pressed=true]{box-shadow:inset 0 0 0 6px var(--sol)}
+.foto[aria-pressed=true]::after{content:"";position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M8 15.5l5 5 9.500-11' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E")}
+#hoje{display:block;width:100%;aspect-ratio:16/11}#hoje span{font-size:32px;inset:auto 18px 16px}#hoje small{font-size:18px}
 </style>
-<header><h1>Cartas ao Japão</h1><p>Escolha o que a pessoa está sentindo. O vídeo fica pronto em japonês.</p></header>
-
-<style>
-#temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--pinho)}
-#temas button{grid-column:span 2;position:relative;aspect-ratio:3/4;padding:0;overflow:hidden;color:#fff;background:#24322f center/cover}
-#temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
-#temas button::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#06100ee6)}
-#temas span{position:absolute;inset:auto 10px 9px;text-align:left;font-weight:700;font-size:20px;line-height:1.1}
-#temas small{display:block;font-weight:400;font-size:15px;margin-top:2px}
-#temas [aria-pressed=true]{box-shadow:inset 0 0 0 6px var(--sol)}
-#temas [aria-pressed=true]::after{content:"";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M8 15.5l5 5 9.500-11' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E")}
-</style>
-<div id="temas" role="group" aria-label="Tema"></div>
+<header><h1>Cartas ao Japão</h1><p id="data"></p></header>
+<button class="foto" id="hoje" aria-pressed="true"><span>Vídeo de hoje<small></small></span></button>
 
 <style>
 .tipo{display:grid;grid-template-columns:1fr 1fr;background:var(--nevoa);border-radius:14px;padding:5px;margin-bottom:14px}
@@ -46,11 +42,13 @@ header h1{font-size:34px}header p{margin-top:6px;font-size:18px;color:#d5e5e1}
 .tipo [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0e3f3a40}
 .forte{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--sol);color:#fff;font-size:22px;font-weight:700;padding:10px 16px}
 .forte:active{background:var(--solo)}
+#escolhido{text-align:center;margin-top:12px;color:var(--mute)}
 .leve{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--pinho);color:var(--pinho);font-weight:700;padding:8px 14px}
 </style>
 <section class="faixa" id="pedir">
 <div class="tipo" role="group" aria-label="O que criar"><button id="tVideo" aria-pressed="true">Vídeo</button><button id="tArte" aria-pressed="false">Arte</button></div>
 <button class="forte" id="criar">Criar vídeo</button>
+<p id="escolhido"></p>
 </section>
 
 <style>
@@ -85,6 +83,14 @@ header h1{font-size:34px}header p{margin-top:6px;font-size:18px;color:#d5e5e1}
 </section>
 
 <style>
+.grupo{padding:4px 0 26px}.grupo h2{padding:0 18px 12px}
+.temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.temas button{grid-column:span 2;aspect-ratio:3/4}.temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
+</style>
+<section class="grupo"><h2>Para dias bons</h2><div class="temas" id="bons" role="group" aria-label="Temas para dias bons"></div></section>
+<section class="grupo"><h2>Para dias difíceis</h2><div class="temas" id="dificeis" role="group" aria-label="Temas para dias difíceis"></div></section>
+
+<style>
 details{border-top:1px solid #c9d5d2}details:last-of-type{border-bottom:1px solid #c9d5d2}
 summary{padding:16px 0;font-weight:700;font-size:20px;cursor:pointer}
 details p,details li{margin-bottom:12px}
@@ -96,17 +102,17 @@ details ul{padding-left:20px;font-size:16px;overflow-wrap:anywhere}
 <section class="faixa">
 <details><summary>Frases prontas em japonês</summary><div id="frases"></div></details>
 <details><summary>Dicas antes de postar</summary>
-<p>Poste um vídeo por dia e veja qual tema segura mais gente. Depois repita esse tema com outra abertura.</p>
+<p>Poste o “Vídeo de hoje” todos os dias. São 368 vídeos diferentes, um para cada dia do ano. Se um tema segurar mais gente, faça outros dele mais abaixo.</p>
 <p>Deixe claro no perfil que as mensagens são da Bíblia. A frase pronta está logo acima.</p>
 <p>Se alguém corrigir o japonês num comentário, agradeça e avise quem cuida do site.</p>
 <p>Se alguém disser que quer morrer ou se machucar, responda com a frase de ajuda e não tente aconselhar sozinho.</p></details>
 <details><summary>De onde vêm as imagens e os textos</summary>
-<p>Versículos: Bíblia japonesa, tradução Kougo-yaku de 1955. As músicas foram compostas para este site. As pinturas são de domínio público:</p><ul id="creditos"></ul></details>
+<p>Versículos: Bíblia japonesa, tradução Kougo-yaku de 1955. As músicas foram compostas para este site. Cenas reais: Mixkit (Stock Video Free License). As pinturas são de domínio público:</p><ul id="creditos"></ul></details>
 </section>
 </main>
 <script src="mp4-muxer.js"></script>
-<script src="historias.js"></script>
-<script src="motor.js"></script>
-<script src="app.js"></script>
+<script src="historias.js?v=2"></script>
+<script src="motor.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -6,6 +6,30 @@ const imgs={};
 const carregar=n=>imgs[n]??=new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imgs[n];er(new Error('imagem '+n))};i.src='img/'+n+'.jpg'});
 // Pinturas com rosto: quase sem zoom, e o texto desce para não cobrir a pessoa.
 const ROSTO=new Set(['davi','galo','lagrimas','negacao']);
+// Uma cena real: H.264 sem quadros B, decodificada em ordem. Se o aparelho não conseguir, usa a foto da cena.
+class Cena{
+  constructor(foto,buf){this.width=720;this.height=1280;this.src=foto;this.foto=foto;this.fila=[];this.prox=0;
+    if(!buf)return;const v=new DataView(buf),a=v.getUint32(0,true);this.n=v.getUint32(4,true);const desc=new Uint8Array(buf,8,a).slice();
+    let p=8+a,d=p+this.n*4;this.ped=[];for(let i=0;i<this.n;i++){const z=v.getUint32(p+i*4,true),t=z&0x7fffffff;this.ped.push([z>>>31,new Uint8Array(buf,d,t)]);d+=t}
+    this.cfg={codec:'avc1.4d401f',description:desc,codedWidth:720,codedHeight:1280,optimizeForLatency:true};this.viva=true}
+  abrir(){this.dec=new VideoDecoder({output:f=>{this.fila.push(f);this.avisa?.()},error:()=>{this.viva=false;this.avisa?.()}});this.dec.configure(this.cfg)}
+  async em(q){
+    if(!this.viva)return;if(!this.dec)this.abrir();
+    q=Math.min(q,this.n-1);const limite=performance.now()+6000;
+    for(;;){
+      while(this.fila.length>1&&this.fila[1].timestamp<=q*1000)this.fila.shift().close();
+      const u=this.fila[this.fila.length-1];
+      if(u&&u.timestamp>=q*1000){this.src=this.fila[0];return}
+      if(!this.viva||performance.now()>limite){this.fechar();return}
+      if(this.prox<this.n&&this.dec.decodeQueueSize<4){for(let k=0;k<3&&this.prox<this.n;k++){const[c,d]=this.ped[this.prox];this.dec.decode(new EncodedVideoChunk({type:c?'key':'delta',timestamp:this.prox*1000,data:d}));this.prox++}
+        if(this.prox===this.n)this.dec.flush().catch(()=>{})}
+      await new Promise(ok=>{const t=setTimeout(ok,12);this.avisa=()=>{clearTimeout(t);ok()}});this.avisa=null;
+    }}
+  fechar(){this.viva=false;this.src=this.foto;this.fila.forEach(f=>f.close());this.fila=[];try{this.dec?.close()}catch{}}
+}
+const fotoCena=n=>imgs['c:'+n]??=new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete imgs['c:'+n];er(new Error('cena '+n))};i.src='cena/'+n+'.jpg'});
+async function abreCena(n){const f=await fotoCena(n);if(!('VideoDecoder'in self))return new Cena(f);try{const r=await fetch('cena/'+n+'.bin');if(!r.ok)throw 0;return new Cena(f,await r.arrayBuffer())}catch{return new Cena(f)}}
+const abre=n=>n.startsWith('c:')?abreCena(n.slice(2)):carregar(n);
 const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const suave=x=>{x=lim(x);return x*x*(3-2*x)};
 const sai=x=>1-(1-lim(x))**4;
@@ -14,7 +38,7 @@ const limpa=s=>s.replace(/\n/g,'');
 
 // Divide os 25 segundos conforme o tamanho de cada texto.
 function montar(h,op){
-  const c=[{t:h.aberturas[op.abertura],tipo:'abertura'},...h.cenas.map(t=>({t,tipo:'cena'})),{t:h.versiculo,tipo:'versiculo'},{t:h.fim,tipo:'fim'}];
+  const c=[{t:op.frase,tipo:'abertura'},...h.cenas.map(t=>({t,tipo:'cena'})),{t:h.versiculo,tipo:'versiculo'},{t:h.fim,tipo:'fim'}];
   const p=c.map(x=>({abertura:1.9,cena:1.7,versiculo:2.9,fim:3.1})[x.tipo]+limpa(x.t.ja).length*.085);
   const k=TOTAL/p.reduce((a,b)=>a+b);let t=0;
   c.forEach((x,i)=>{x.i=t;x.d=p[i]*k;t+=x.d;x.img=op.imagens[i%op.imagens.length]});
@@ -24,7 +48,7 @@ function montar(h,op){
 function pintura(g,im,p,zi,zf,dx,dy,w=W,h=H){
   const z=Math.max(w/im.width,h/im.height)*(zi+(zf-zi)*p),iw=im.width*z,ih=im.height*z;
   const fx=(iw-w)/2,fy=(ih-h)/2;
-  g.drawImage(im,(w-iw)/2+dx*fx*(p*2-1)*.8,(h-ih)/2+dy*fy*(p*2-1)*.8,iw,ih);
+  g.drawImage(im.src instanceof Object?im.src:im,(w-iw)/2+dx*fx*(p*2-1)*.8,(h-ih)/2+dy*fy*(p*2-1)*.8,iw,ih);
 }
 function veu(g,forca,w=W,h=H){
   g.fillStyle=`rgba(5,9,11,${.13*forca})`;g.fillRect(0,0,w,h);
@@ -36,7 +60,12 @@ let sorteio;
 function particulas(g,tipo,t,semente){
   if(!sorteio||sorteio.s!==semente){const r=acaso(semente);sorteio={s:semente,p:Array.from({length:90},()=>[r(),r(),r(),r()])}}
   g.save();
-  if(tipo==='chuva'){
+  if(tipo==='petalas'){
+    for(const[a,b,c,d]of sorteio.p.slice(0,34)){const v=90+c*150,y=(b*H*1.2+t*v)%(H*1.2)-H*.1,x=(a*W*1.3+t*(30+d*60)+Math.sin(t*(.7+d)+b*9)*70)%(W*1.2)-W*.1,z=9+c*c*24,g1=t*(.6+d)+a*7;
+      g.save();g.translate(x,y);g.rotate(g1);g.scale(1,.45+.5*Math.abs(Math.sin(t*(1+d)+b*5)));g.globalAlpha=.55+.4*d;g.fillStyle=d>.5?'#ffd3de':'#ffb7c9';g.beginPath();g.moveTo(0,-z);g.bezierCurveTo(z*.95,-z*.5,z*.7,z*.7,0,z);g.bezierCurveTo(-z*.7,z*.7,-z*.95,-z*.5,0,-z);g.fill();g.restore()}
+  }else if(tipo==='neve'){
+    g.fillStyle='#fff';for(const[a,b,c,d]of sorteio.p){const y=(b*H*1.1+t*(70+c*130))%(H*1.1)-40,x=a*W+Math.sin(t*(.5+d)+a*9)*50;g.globalAlpha=.25+.5*d;g.beginPath();g.arc(x,y,2+c*c*7,0,7);g.fill()}
+  }else if(tipo==='chuva'){
     g.lineCap='round';
     for(const[a,b,c,d]of sorteio.p){const v=1500+c*1300,y=(b*H*1.3+t*v)%(H*1.3)-H*.15,x=a*W*1.2-y*.1,l=40+c*80;g.strokeStyle=`rgba(215,228,235,${.1+d*.2})`;g.lineWidth=1.500+c*2;g.beginPath();g.moveTo(x,y);g.lineTo(x-l*.1,y+l);g.stroke()}
   }else{
@@ -84,6 +113,7 @@ function quadro(g,h,op,cenas,I,t){
   let k=cenas.findIndex(c=>t<c.i+c.d);if(k<0)k=cenas.length-1;
   const c=cenas[k],u=t-c.i,troca=.55;
   const cena=(j,tt)=>{const s=cenas[j],p=lim(tt/(s.d+troca)),d=[[1,.3],[-1,.4],[.6,-1],[-.5,-1]][(j+op.semente)%4];
+    if(s.img.startsWith('c:')){pintura(g,I[s.img],p,s.tipo==='abertura'?1.12-.1*sai(tt/.9):1.01,1.05,0,0);return}
     if(ROSTO.has(s.img)){const r=s.tipo==='abertura'?sai(tt/1.1):1;pintura(g,I[s.img],p,1.14-.1*r,1.1,.3,0);return}
     if(s.tipo==='abertura'){const r=sai(tt/1.1);pintura(g,I[s.img],p,1.62-.34*r,1.28-.0*p,d[0],d[1])}
     else if(j%2)pintura(g,I[s.img],p,1.12,1.34,d[0],d[1]);else pintura(g,I[s.img],p,1.36,1.12,d[0],d[1])};
@@ -91,7 +121,8 @@ function quadro(g,h,op,cenas,I,t){
   if(k&&u<troca){cena(k-1,cenas[k-1].d+u);g.globalAlpha=suave(u/troca)}
   cena(k,u);g.globalAlpha=1;
   luz(g,t,op.semente);
-  veu(g,c.tipo==='versiculo'?1.5:c.tipo==='abertura'?1.15:1);
+  const real=c.img.startsWith('c:')?1.5:1;veu(g,(c.tipo==='versiculo'?1.5:c.tipo==='abertura'?1.15:1)*real);
+  if(real>1){const y=c.tipo==='fim'?840:850,a=c.tipo==='abertura'?.5:.42;g.save();g.translate(W/2-24,y);g.scale(.72,1);const m=g.createRadialGradient(0,0,80,0,0,760);m.addColorStop(0,`rgba(4,7,9,${a})`);m.addColorStop(.55,`rgba(4,7,9,${a*.75})`);m.addColorStop(1,'rgba(4,7,9,0)');g.fillStyle=m;g.fillRect(-800,-800,1600,1600);g.restore()}
   particulas(g,op.efeito,t,op.semente);
   const fim=c.tipo==='fim'?1:1-suave((u-(c.d-.32))/.32);
   const vert=op.estilo==='vertical',ro=ROSTO.has(c.img),fy=ro?320:0,fonte=op.estilo==='forte'?'gothic':'mincho';
@@ -113,11 +144,15 @@ function quadro(g,h,op,cenas,I,t){
   const f=suave((t-(TOTAL-.7))/.7);if(f>0){g.fillStyle=`rgba(0,0,0,${f*.85})`;g.fillRect(0,0,W,H)}
 }
 
+// Deixa pronto o quadro certo de cada cena real que aparece no instante t.
+async function preparar(cenas,I,t){
+  for(const c of cenas){const o=I[c.img];if(!o.em)continue;const u=t-c.i,d=c.d+.6;if(u<0)continue;if(u>d){o.fechar();continue}
+    await o.em(Math.floor(u*FPS*Math.min(1,6.45/d)))}
+}
 async function fontes(){await Promise.all(Object.values(FONTES).map(f=>document.fonts.load(`800 40px ${f}`,'あ')))}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let musicas;
-const carregaMusicas=()=>musicas??=new Promise((ok,er)=>{const s=document.createElement('script');s.src='musicas.js';s.onload=()=>ok(window.MUSICAS);s.onerror=()=>{musicas=null;er(new Error('música'))};document.head.append(s)});
-
+const musicas={};
+const pegaMusica=n=>musicas[n]??=fetch('musica/'+n+'.txt').then(r=>{if(!r.ok)throw new Error('música');return r.text()}).then(t=>t.split(' ')).catch(e=>{delete musicas[n];throw e});
 async function escolheCodec(){
   if(!('VideoEncoder'in self)||!('VideoFrame'in self))return null;
   for(const[w,h]of[[1080,1920],[720,1280]])for(const codec of['avc1.640028','avc1.4d0028','avc1.42e028','avc1.42001f'])for(const hardwareAcceleration of['no-preference','prefer-software']){
@@ -128,8 +163,8 @@ async function escolheCodec(){
 }
 async function video(tela,h,op,avanco,parou){
   const cenas=montar(h,op),I={};
-  const[M]=await Promise.all([carregaMusicas(),fontes(),...cenas.map(async c=>I[c.img]=await carregar(c.img))]);
-  const g=tela.getContext('2d',{alpha:false}),som=M[op.musica].split(' '),cfg=await escolheCodec();
+  const[som]=await Promise.all([pegaMusica(op.musica),fontes(),...cenas.map(async c=>I[c.img]=await abre(c.img))]);
+  const g=tela.getContext('2d',{alpha:false}),cfg=await escolheCodec();
   if(!cfg)return gravarAoVivo(tela,g,h,op,cenas,I,som,avanco,parou);
   const{Muxer,ArrayBufferTarget}=Mp4Muxer,alvo=new ArrayBufferTarget();
   const mux=new Muxer({target:alvo,video:{codec:'avc',width:cfg.width,height:cfg.height,frameRate:FPS},audio:{codec:'aac',sampleRate:SOM,numberOfChannels:2},fastStart:'in-memory',firstTimestampBehavior:'offset'});
@@ -139,7 +174,7 @@ async function video(tela,h,op,avanco,parou){
   try{
     for(let i=0;i<N;i++){
       if(erro)throw erro;if(parou())throw new Error('parado');
-      quadro(g,h,op,cenas,I,i/FPS);
+      await preparar(cenas,I,i/FPS);quadro(g,h,op,cenas,I,i/FPS);
       if(menor)menor.getContext('2d').drawImage(tela,0,0,cfg.width,cfg.height);
       const f=new VideoFrame(menor||tela,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
       enc.encode(f,{keyFrame:i%48===0});f.close();
@@ -147,7 +182,7 @@ async function video(tela,h,op,avanco,parou){
       if(i%3===0){avanco(i/N);await new Promise(r=>setTimeout(r))}
     }
     await enc.flush();if(erro)throw erro;
-  }finally{if(enc.state!=='closed')enc.close()}
+  }finally{if(enc.state!=='closed')enc.close();Object.values(I).forEach(c=>c.fechar?.())}
   const dur=QUADRO/SOM*1e6,asc=new Uint8Array([0x12,0x10]);
   som.forEach((s,i)=>mux.addAudioChunkRaw(b64(s),'key',Math.round(i*dur),Math.round(dur),i?undefined:{decoderConfig:{codec:'mp4a.40.2',sampleRate:SOM,numberOfChannels:2,description:asc}}));
   mux.finalize();avanco(1);
@@ -170,12 +205,12 @@ async function gravarAoVivo(tela,g,h,op,cenas,I,som,avanco,parou){
 }
 
 async function arte(tela,h,op){
-  const im=await carregar(op.imagens[4]);await fontes();
+  const im=await (op.imagens[4].startsWith('c:')?fotoCena(op.imagens[4].slice(2)):carregar(op.imagens[4]));await fontes();
   tela.width=1080;tela.height=1350;const g=tela.getContext('2d',{alpha:false});
   pintura(g,im,.5,1.12,1.12,0,0,1080,1350);veu(g,1.35,1080,1350);
   const v=op.estilo!=='forte',m=bloco(g,h.versiculo.ja,{vertical:v,fonte:v?'mincho':'gothic',max:v?96:88,larg:v?820:900,alt:ROSTO.has(op.imagens[4])?520:v?860:720,x:540,y:ROSTO.has(op.imagens[4])?800:590});
   linha(g,h.autor,540,Math.max(1130,590+m.alt/2+70),48,1,'mincho');linha(g,h.ref,540,1212,36,.92,'mincho');
   return new Promise(r=>tela.toBlob(r,'image/jpeg',.93));
 }
-window.Motor={video,arte,quadro,montar,carregar,fontes,TOTAL};
+window.Motor={video,abre,preparar,arte,quadro,montar,carregar,fontes,TOTAL};
 }
