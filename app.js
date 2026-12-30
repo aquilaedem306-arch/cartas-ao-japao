@@ -35,7 +35,10 @@ const PASSOS=()=>['tipo',...({hoje:['ler'],tema:['tema','ler'],verso:['versiculo
 const pendente=p=>p==='tipo'&&!ok.has('tipo')?'Escolha vídeo ou arte.':p==='tema'&&!ok.has('tema')?'Escolha um tema.':verso()?.pendente(p)||'';
 function limpo(){$('falta').textContent='';rodape()}
 function rodape(){const L=PASSOS(),p=L[onde],f=p==='fim';$('segue').classList.toggle('falta',!!pendente(p));$('segue').hidden=f;$('criar').hidden=!f;$('criar').textContent=tipo==='video'?'Criar vídeo':'Criar arte';$('pes').classList.toggle('so',onde===0);$('volta').hidden=onde===0;$('onde').textContent=`Passo ${onde+1} de ${L.length}`;$('linha').firstChild.style.width=(onde+1)/L.length*100+'%'}
-const TELAS=['dia','rodape','meu','palco','final'],mostra=(...l)=>TELAS.forEach(x=>$(x).hidden=!l.includes(x));
+const TELAS=['dia','pgLista','pgDicas','meu','palco','final'],mostra=(...l)=>{TELAS.forEach(x=>$(x).hidden=!l.includes(x));
+  // A barra de baixo só some enquanto ele está criando.
+  $('menu').hidden=!['dia','pgLista','pgDicas'].includes(l[0]);$('menu').querySelectorAll('button').forEach(b=>b.dataset.tela===l[0]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+$('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{mostra(b.dataset.tela);scrollTo(0,0);if(b.dataset.tela==='pgLista')abreLista();$(b.dataset.tela).querySelector('h2').focus({preventScroll:true})});
 function vai(n){
   const L=PASSOS();onde=Math.max(0,Math.min(n,L.length-1));const p=L[onde];pedido++;$('filme').pause();mostra('meu');limpo();
   let t;document.querySelectorAll('[data-p]').forEach(d=>{d.hidden=d.dataset.p!==p;if(!d.hidden)t=d.querySelector('h2')});
@@ -45,7 +48,7 @@ function leitura(){const h=H[atual.i],v=h.versiculo;$('leitura').replaceChildren
 function resumo(){const h=modo==='verso'?null:H[atual.i],l=h?[['Tema',T[h.tema].nome],['História',h.quem],['Versículo',h.refPt]]:verso().resumo();
   $('lista').replaceChildren(...[['Tipo',tipo==='video'?'Vídeo':'Arte'],...l].map(([a,b])=>el('div',{},el('dt',{textContent:a}),el('dd',{textContent:b}))))}
 function abrir(m){modo=m;ok.clear();tema=null;marca('tipos');marca('bons');marca('dificeis');sorteia();verso()?.limpar();vai(0)}
-function sair(){pedido++;$('filme').pause();extra=0;mostra('dia','rodape');scrollTo(0,0)}
+function sair(){pedido++;$('filme').pause();extra=0;mostra('dia');scrollTo(0,0)}
 $('auto').onclick=()=>abrir('hoje');$('porTema').onclick=()=>abrir('tema');$('porVerso').onclick=()=>abrir('verso');
 $('sair').onclick=$('sair2').onclick=sair;$('volta').onclick=()=>vai(onde-1);
 $('segue').onclick=()=>{const x=pendente(PASSOS()[onde]);if(x){$('falta').textContent=x;$('falta').scrollIntoView({block:'center'});return}vai(onde+1)};
@@ -95,5 +98,6 @@ const copia=async(b,t)=>{const antes=b.textContent;try{await navigator.clipboard
 $('copiar').onclick=()=>{const s=$('copiar').querySelector('span');if(s.textContent==='Copiar')copia(s,$('legenda').textContent);copiou=true;solta()};
 FRASES.forEach(f=>{const b=el('button',{type:'button',textContent:'Copiar'});b.onclick=()=>copia(b,f.ja);$('frases').append(el('div',{className:'resp'},el('div',{},f.pt,el('small',{lang:'ja',textContent:f.ja})),b))});
 CREDITOS.forEach(c=>$('creditos').append(el('li',{textContent:c})));
+function abreLista(){}
 window.Cartas={el,$,limpo,T,H};
 }
