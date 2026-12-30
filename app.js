@@ -37,7 +37,7 @@ function limpo(){$('falta').textContent='';rodape()}
 function rodape(){const L=PASSOS(),p=L[onde],f=p==='fim';$('segue').classList.toggle('falta',!!pendente(p));$('segue').hidden=f;$('criar').hidden=!f;$('criar').textContent=tipo==='video'?'Criar vídeo':'Criar arte';$('pes').classList.toggle('so',onde===0);$('volta').hidden=onde===0;$('onde').textContent=`Passo ${onde+1} de ${L.length}`;$('linha').firstChild.style.width=(onde+1)/L.length*100+'%'}
 const TELAS=['dia','pgLista','pgDicas','meu','palco','final'],mostra=(...l)=>{TELAS.forEach(x=>$(x).hidden=!l.includes(x));
   // A barra de baixo só some enquanto ele está criando.
-  $('menu').hidden=!['dia','pgLista','pgDicas'].includes(l[0]);$('menu').querySelectorAll('button').forEach(b=>b.dataset.tela===l[0]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+  $('menu').hidden=!['dia','pgLista','pgDicas'].includes(l[0]);$('inicio').hidden=!$('menu').hidden;$('menu').querySelectorAll('button').forEach(b=>b.dataset.tela===l[0]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 $('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{mostra(b.dataset.tela);scrollTo(0,0);if(b.dataset.tela==='pgLista')abreLista();$(b.dataset.tela).querySelector('h2').focus({preventScroll:true})});
 function vai(n){
   const L=PASSOS();onde=Math.max(0,Math.min(n,L.length-1));const p=L[onde];pedido++;$('filme').pause();mostra('meu');limpo();
@@ -50,7 +50,7 @@ function resumo(){const h=modo==='verso'?null:H[atual.i],l=h?[['Tema',T[h.tema].
 function abrir(m){modo=m;ok.clear();tema=null;marca('tipos');marca('bons');marca('dificeis');sorteia();verso()?.limpar();vai(0)}
 function sair(){pedido++;$('filme').pause();extra=0;mostra('dia');scrollTo(0,0)}
 $('auto').onclick=()=>abrir('hoje');$('porTema').onclick=()=>abrir('tema');$('porVerso').onclick=()=>abrir('verso');
-$('sair').onclick=$('sair2').onclick=sair;$('volta').onclick=()=>vai(onde-1);
+$('inicio').onclick=()=>voltaInicio(sair);$('volta').onclick=()=>vai(onde-1);
 $('segue').onclick=()=>{const x=pendente(PASSOS()[onde]);if(x){$('falta').textContent=x;$('falta').scrollIntoView({block:'center'});return}vai(onde+1)};
 $('trocar').onclick=()=>{avanca();sorteia();leitura();scrollTo({top:0,behavior:'smooth'})};
 

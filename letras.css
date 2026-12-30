@@ -24,7 +24,7 @@ html :is(.pes .falta,button:disabled){animation:none!important;box-shadow:none!i
 @keyframes boia{50%{translate:0 -5px}}
 html :is(.porta,.pes .forte:not(.falta),[id=salvar],[id=visto],[id=outro],[id=copiar]){animation:boia 3s ease-in-out infinite}
 html .porta:nth-of-type(2){animation-delay:-1s!important}html .porta:nth-of-type(3){animation-delay:-2s!important}
-html .pes{padding:18px 0 22px}html .pes+.sair{margin-top:0}
+html .pes{padding:18px 0 22px}
 @media (prefers-reduced-motion:reduce){html :is(.porta,.pes .forte,[id=salvar],[id=visto],[id=outro],[id=copiar]){animation:none!important}}
 html #final .pes.so{position:static}
 
@@ -62,3 +62,8 @@ html button.copiado{background-color:#1a7f43!important;border-color:#1a7f43!impo
 /* Tela baixa: botões menores; muito baixa: a página inteira rola. */
 @media (max-height:760px){#pgLista:has(#cenas){padding-top:14px!important}#grupos svg{display:none}#painel button,#passa button{min-height:46px}#painel{margin-top:6px}#grupos{gap:7px}#passa{margin-top:8px}#rq{font-size:24px;margin:4px 0 8px}#rfrases p{font-size:17px;line-height:1.38;margin-bottom:5px}#rverso{margin-top:9px!important;padding-top:8px}}
 @media (max-height:600px){#pgLista:has(#cenas){height:auto}#texto{overflow:visible;-webkit-mask:none;mask:none}}
+/* Seta de voltar ao início, ao lado do título, só durante a criação. */
+header:has(#inicio:not([hidden])){display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center}
+#inicio{grid-row:1/3;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--nevoa);color:var(--pinho);box-shadow:0 5px 12px #0e3f3a33;transition:translate .16s}
+#inicio svg{width:28px;height:28px;stroke-width:2.4}#inicio:active{translate:0 3px;box-shadow:0 1px 3px #0e3f3a33}
+header:has(#inicio:not([hidden])) h1{font-size:clamp(25px,8vw,32px)}header:has(#inicio:not([hidden])) p{font-size:16px;margin-top:2px}

@@ -19,7 +19,7 @@ main{max-width:560px;margin:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="letras.css?v=6">
+<link rel="stylesheet" href="letras.css?v=7">
 <link rel="prefetch" href="brasil.html">
 <script>
 // Vindo do botão Japão/Brasil: a página aparece aos poucos.
@@ -52,7 +52,6 @@ header{padding:18px 18px 6px}header h1{font-size:32px}header p{margin-top:4px;co
 #meu,#final{padding:18px 18px 28px}#meu h2:focus,#final h2:focus{outline:none}.passo>p{margin:4px 0 16px;color:var(--mute)}
 #trilho{margin-bottom:18px}#onde{font-weight:700;font-size:18px}#linha{height:8px;border-radius:4px;background:var(--nevoa);margin-top:8px;overflow:hidden}#linha i{display:block;height:100%;width:0;background:var(--sol)}
 .pes{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:10px}.pes.so{grid-template-columns:1fr}.pes button{margin:0;min-height:60px}.pes .falta{background:#c9d5d2;color:var(--ink)}
-.sair{display:block;margin:6px auto 0;min-height:48px;padding:0 14px;text-decoration:underline;color:var(--mute)}
 #lista{margin:0 0 18px}#lista div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #c9d5d2}#lista dt{color:var(--mute)}#lista dd{margin:0;font-weight:700}
 .temas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .temas button{grid-column:span 2;aspect-ratio:3/4}.temas button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1/1}
@@ -96,10 +95,13 @@ const poe=v=>{t.classList.toggle('liga',v);t.firstElementChild.classList.toggle(
 const $=i=>document.getElementById(i),muda=()=>{const h=document.documentElement.classList;if(h.contains('sai'))return;h.remove('chega');h.add('sai');poe(!aqui);try{sessionStorage.setItem('troca','sim')}catch{}setTimeout(()=>location.href=t.href,280)};
 // Só avisa se ele está no meio de um post. Na última tela já está salvo.
 const noMeio=()=>!$('meu').hidden||!$('palco').hidden||(!$('final').hidden&&document.querySelector('[data-r=postar]').hidden);
-t.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(noMeio()){$('perde').showModal();return}muda()};
-addEventListener('DOMContentLoaded',()=>{$('fica').onclick=()=>$('perde').close();$('perde').onclick=e=>{if(e.target===$('perde'))$('perde').close()};$('mudaja').onclick=()=>{$('perde').close();muda()}});addEventListener('pageshow',()=>{poe(aqui);document.documentElement.classList.remove('sai')})}
+let segue;const avisa=(se,botao,f)=>{segue=f;$('perdep').textContent=se+', você vai perder tudo o que fez até aqui neste post.';$('mudaja').textContent=botao;$('perde').showModal()};
+// Seta do canto: no primeiro passo e na última tela não há o que perder.
+self.voltaInicio=sair=>noMeio()&&!(!$('meu').hidden&&$('volta').hidden)?avisa('Se voltar ao início agora','Voltar ao início',sair):sair();
+t.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(noMeio()){avisa(`Se mudar para o Brasil agora`,'Mudar para o Brasil',muda);return}muda()};
+addEventListener('DOMContentLoaded',()=>{$('fica').onclick=()=>$('perde').close();$('perde').onclick=e=>{if(e.target===$('perde'))$('perde').close()};$('mudaja').onclick=()=>{$('perde').close();segue()}});addEventListener('pageshow',()=>{poe(aqui);document.documentElement.classList.remove('sai')})}
 </script>
-<header><h1>Cartas ao Japão</h1><p id="data"></p></header>
+<header><button type="button" id="inicio" aria-label="Voltar ao início" hidden><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></svg></button><h1>Cartas ao Japão</h1><p id="data"></p></header>
 <section id="dia">
 <h2>Como você quer criar?</h2>
 <button class="porta forte" id="auto"><b>Post de hoje</b><small>O texto já vem pronto. Você só confere.</small></button>
@@ -129,7 +131,6 @@ addEventListener('DOMContentLoaded',()=>{$('fica').onclick=()=>$('perde').close(
 <dl id="lista"></dl></div>
 <p class="erro" id="falta" role="status"></p>
 <div class="pes" id="pes"><button type="button" class="leve" id="volta">Voltar</button><button type="button" class="forte" id="segue">Próximo</button><button type="button" class="forte" id="criar" hidden>Criar vídeo</button></div>
-<button type="button" class="sair" id="sair">Sair e voltar ao início</button>
 </section>
 <section id="palco" hidden>
 <div id="quadro"><canvas id="tela" width="1080" height="1920"></canvas><video id="filme" playsinline controls loop hidden></video><img id="foto" alt="" hidden></div>
@@ -143,7 +144,6 @@ addEventListener('DOMContentLoaded',()=>{$('fica').onclick=()=>$('perde').close(
 <div class="passo" data-r="postar" hidden><h2 tabindex="-1">Agora é só postar</h2><ol id="postar"><li>Abra o Instagram do Japão, @furui.tegami.</li><li>Toque no sinal de mais (+).</li><li id="qualpost"></li><li>No espaço da legenda, segure o dedo e toque em Colar.</li><li>Toque em Compartilhar.</li></ol><button class="forte" id="outro">Fazer outro</button></div>
 <p class="erro" id="falta2" role="status"></p>
 <div class="pes"><button type="button" class="leve" id="volta2">Voltar</button><button type="button" class="forte" id="segue2">Próximo</button></div>
-<button type="button" class="sair" id="sair2">Voltar ao início</button>
 </section>
 
 <style>
@@ -171,14 +171,14 @@ details ul{padding-left:20px;font-size:16px;overflow-wrap:anywhere}
 
 </section>
 <nav id="menu" aria-label="Partes do app"><button type="button" data-tela="dia" aria-current="page"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>Criar</button><button type="button" data-tela="pgLista"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.371c0 4.418 -2.239 6.629 -5 6.629"/><path d="M4 6.371h7"/><path d="M5 9c0 2.144 2.252 3.908 6 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/><path d="M6.694 3l.793 .582"/></svg>Frases</button><button type="button" data-tela="pgDicas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>Dicas</button></nav>
-<dialog id="perde" aria-labelledby="perdet"><h2 id="perdet">Tem certeza?</h2><p>Se mudar para o Brasil agora, você vai perder tudo o que fez até aqui neste post.</p><button type="button" class="forte" id="fica" autofocus>Continuar</button><button type="button" class="leve" id="mudaja">Mudar para o Brasil</button></dialog>
+<dialog id="perde" aria-labelledby="perdet"><h2 id="perdet">Tem certeza?</h2><p id="perdep">Se mudar para o Brasil agora, você vai perder tudo o que fez até aqui neste post.</p><button type="button" class="forte" id="fica" autofocus>Continuar</button><button type="button" class="leve" id="mudaja">Mudar para o Brasil</button></dialog>
 </main>
 
 <script src="mp4-muxer.js"></script>
 <script src="historias.js?v=3"></script>
 <script src="livros.js?v=3"></script>
 <script src="motor.js?v=4"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script src="biblia.js?v=4"></script>
 </body>
 </html>
