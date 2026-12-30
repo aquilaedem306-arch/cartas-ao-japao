@@ -63,11 +63,14 @@ function vai(n){
   pintar();scrollTo(0,0);t.focus({preventScroll:true})}
 function leitura(){const m=opcoes().formato==='mito'&&R.m;$('leitura').replaceChildren(el('p',{className:'q',textContent:m?`Muita gente pensa: “${R.m}”`:R.q}),...(opcoes().formato==='quiz'&&R.o?[el('p',{textContent:`Opções: ${E.projeto(R,opcoes()).ordem.map(i=>R.o[i]).join(', ')}. Resposta certa: ${R.o[0]}.`})]:[]),...R.b.map(x=>el('p',{textContent:x})),el('p',{className:'v',textContent:`“${R.v}”`},el('b',{textContent:R.r})),el('p',{textContent:R.cta}))}
 $('trocar').onclick=()=>{est.extra++;usarDia();takes={};leitura();pintar();scrollTo({top:0,behavior:'smooth'})};
-const TELAS=['dia','rodape','meu','palco','final'],mostra=(...l)=>TELAS.forEach(x=>$(x).hidden=!l.includes(x));
+const TELAS=['dia','pgLista','pgDicas','meu','palco','final'],mostra=(...l)=>{TELAS.forEach(x=>$(x).hidden=!l.includes(x));
+  // A barra de baixo só some enquanto ele está criando.
+  $('menu').hidden=!['dia','pgLista','pgDicas'].includes(l[0]);$('menu').querySelectorAll('button').forEach(b=>b.dataset.tela===l[0]?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+$('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{mostra(b.dataset.tela);scrollTo(0,0);if(b.dataset.tela==='pgLista')abreLista();$(b.dataset.tela).querySelector('h2').focus({preventScroll:true})});
 function abrir(auto){feito.clear();est.meu=true;est.auto=auto===true;est.proprio=false;est.formato=est.cor=est.musica=null;est.fundo='assunto';takes={};
   if(est.auto){usarDia();if(VOZES[ler('br-ajustes',{}).voz])feito.add('voz')}else R=roteiro(base.i);
   $('crenca').value=A[base.i].c;$('erroref').textContent='';perguntas();encher();vai(0)}
-function sair(){pedido++;$('filme').pause();est.meu=est.auto=est.proprio=false;est.extra=0;takes={};usarDia();mostra('dia','rodape');scrollTo(0,0)}
+function sair(){pedido++;$('filme').pause();est.meu=est.auto=est.proprio=false;est.extra=0;takes={};usarDia();mostra('dia');scrollTo(0,0)}
 function sumir(){pedido++;$('filme').pause();mostra('meu')}
 $('auto').onclick=()=>abrir(true);
 $('abrir').onclick=()=>abrir(false);$('sair').onclick=sair;$('volta').onclick=()=>{if(rec)rec.r.stop();vai(onde-1)};
@@ -153,7 +156,7 @@ $('outro').onclick=()=>{const a=est.auto;est.extra++;usarDia();abrir(a)};
 const podeCompartilhar=()=>{try{return!!navigator.canShare?.({files:arquivos})}catch{return false}};
 $('salvar').onclick=async()=>{const a=$('aviso');a.textContent='';try{if(podeCompartilhar()){await navigator.share({files:arquivos});salvou=true;a.textContent='Pronto. Toque em Próximo.';$('falta2').textContent='';solta();return}for(const f of arquivos){const u=URL.createObjectURL(f);el('a',{href:u,download:f.name}).click();await new Promise(r=>setTimeout(r,400))}salvou=true;a.textContent='Salvo na pasta de downloads. Toque em Próximo.'}catch(e){if(++tentou>1)salvou=true;a.textContent='Ainda não foi salvo. Toque de novo para tentar.'}$('falta2').textContent='';solta()};
 $('copiar').onclick=async()=>{const s=$('copiar').querySelector('span');try{await navigator.clipboard.writeText($('legenda').textContent);s.textContent='Copiado'}catch{s.textContent='Segure o texto para copiar'}copiou=true;$('falta2').textContent='';solta();setTimeout(()=>s.textContent='Copiar',2500)};
-$('ler').ontoggle=()=>{if($('todos').children.length)return;C.forEach(c=>{const d=el('dl');A.filter(a=>a.c===c.n).forEach(a=>{d.append(el('dt',{textContent:a.q}));if(a.m)d.append(el('dd',{textContent:`Muita gente pensa: ${a.m}.`}));if(a.o)d.append(el('dd',{textContent:`Quiz: ${a.o[0]} (certa), ${a.o[1]}, ${a.o[2]}.`}));d.append(el('dd',{textContent:a.b.join(' ')}),el('dd',{textContent:`“${a.v}” ${a.r}`}),el('br'))});$('todos').append(el('h4',{textContent:`${c.n}. ${c.of}`}),d)})};
+function abreLista(){if($('todos').children.length)return;C.forEach(c=>{const d=el('dl');A.filter(a=>a.c===c.n).forEach(a=>{d.append(el('dt',{textContent:a.q}));if(a.m)d.append(el('dd',{textContent:`Muita gente pensa: ${a.m}.`}));if(a.o)d.append(el('dd',{textContent:`Quiz: ${a.o[0]} (certa), ${a.o[1]}, ${a.o[2]}.`}));d.append(el('dd',{textContent:a.b.join(' ')}),el('dd',{textContent:`“${a.v}” ${a.r}`}),el('br'))});$('todos').append(el('details',{},el('summary',{textContent:`${c.n}. ${c.of}`}),d))})}
 usarDia();encher();
 window.Brasil={est,criar,doDia,primeiro,segundo,roteiro,get R(){return R}};
 }
