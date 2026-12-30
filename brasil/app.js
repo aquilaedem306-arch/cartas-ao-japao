@@ -164,7 +164,7 @@ function cena(n){if(n===cenaAtual)return;cenaAtual=n;const im=new Image,u=`cena/
 function escreve(){const n=lendo[gr],a=A[GRUPOS[gr][n]],c=C[a.c-1],p=x=>el('p',{textContent:x});
   $('rcrenca').textContent=`${c.nome}, texto ${n+1} de ${GRUPOS[gr].length}`;$('rq').textContent=a.q;$('rfrases').replaceChildren(...a.b.map(p));$('rverso').replaceChildren(`“${a.v}”`,el('b',{textContent:a.r}))}
 function mostraTexto(ja){[...$('grupos').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===gr));$('rant').disabled=!gr&&!lendo[0];$('rprox').disabled=gr===5&&lendo[5]===GRUPOS[5].length-1;cena(CENAS[A[GRUPOS[gr][lendo[gr]]].c-1]);guardar('br-lendo',lendo);
-  const eu=++vezR;if(ja){escreve();return}$('texto').classList.add('some');setTimeout(()=>{if(eu!==vezR)return;escreve();scrollTo(0,0);$('texto').classList.remove('some')},200)}
+  const eu=++vezR;if(ja){escreve();return}$('texto').classList.add('some');setTimeout(()=>{if(eu!==vezR)return;escreve();scrollTo(0,0);$('texto').scrollTop=0;$('texto').classList.remove('some')},200)}
 [...$('grupos').children].forEach((b,i)=>b.onclick=()=>{gr=i;mostraTexto()});
 // No fim de um assunto, segue para o próximo: dá para ler os 196 em ordem.
 $('rprox').onclick=()=>{if(lendo[gr]<GRUPOS[gr].length-1)lendo[gr]++;else{gr++;lendo[gr]=0}mostraTexto()};
