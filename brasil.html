@@ -19,7 +19,7 @@ main{max-width:560px;margin:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="letras.css?v=3">
+<link rel="stylesheet" href="letras.css?v=4">
 <link rel="prefetch" href="index.html">
 <script>
 // Vindo do botão Japão/Brasil: a página aparece aos poucos.
@@ -62,7 +62,11 @@ h3{font-size:20px;margin:26px 0 10px;line-height:1.2}
 <script>
 {const t=document.getElementById('troca'),aqui=t.classList.contains('liga');
 const poe=v=>{t.classList.toggle('liga',v);t.firstElementChild.classList.toggle('aqui',!v);t.lastElementChild.classList.toggle('aqui',v)};
-t.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const h=document.documentElement.classList;if(h.contains('sai'))return;h.remove('chega');h.add('sai');poe(!aqui);try{sessionStorage.setItem('troca','sim')}catch{}setTimeout(()=>location.href=t.href,280)};addEventListener('pageshow',()=>{poe(aqui);document.documentElement.classList.remove('sai')})}
+const $=i=>document.getElementById(i),muda=()=>{const h=document.documentElement.classList;if(h.contains('sai'))return;h.remove('chega');h.add('sai');poe(!aqui);try{sessionStorage.setItem('troca','sim')}catch{}setTimeout(()=>location.href=t.href,280)};
+// Só avisa se ele está no meio de um post. Na última tela já está salvo.
+const noMeio=()=>!$('meu').hidden||!$('palco').hidden||(!$('final').hidden&&document.querySelector('[data-r=postar]').hidden);
+t.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(noMeio()){$('perde').showModal();return}muda()};
+addEventListener('DOMContentLoaded',()=>{$('fica').onclick=()=>$('perde').close();$('perde').onclick=e=>{if(e.target===$('perde'))$('perde').close()};$('mudaja').onclick=()=>{$('perde').close();muda()}});addEventListener('pageshow',()=>{poe(aqui);document.documentElement.classList.remove('sai')})}
 </script>
 <header><h1>Cartas ao Brasil</h1><p>Vídeos para o Instagram do Brasil</p></header>
 <section id="dia">
@@ -196,6 +200,7 @@ details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:2
 </section>
 <nav id="menu" aria-label="Partes do app"><button type="button" data-tela="dia" aria-current="page"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>Criar</button><button type="button" data-tela="pgLista"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></svg>Roteiros</button><button type="button" data-tela="pgDicas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>Dicas</button></nav>
 <dialog id="desenhos" aria-label="Escolher um desenho"><h2>Escolha um desenho</h2><div id="grade"></div><button id="fechar">Fechar</button></dialog>
+<dialog id="perde" aria-labelledby="perdet"><h2 id="perdet">Tem certeza?</h2><p>Se mudar para o Japão agora, você vai perder tudo o que fez até aqui neste post.</p><button type="button" class="forte" id="fica" autofocus>Continuar aqui</button><button type="button" class="leve" id="mudaja">Mudar para o Japão</button></dialog>
 </main>
 
 <script src="mp4-muxer.js"></script>
@@ -203,6 +208,6 @@ details p,details li{margin-bottom:12px}details h4{margin:22px 0 8px;font-size:2
 <script src="livros.js?v=3"></script>
 <script src="brasil/conteudo.js?v=1"></script>
 <script src="brasil/estudio.js?v=1"></script>
-<script src="brasil/app.js?v=4"></script>
+<script src="brasil/app.js?v=5"></script>
 </body>
 </html>

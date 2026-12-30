@@ -94,7 +94,7 @@ $('salvar').onclick=async()=>{
   try{if(podeCompartilhar()){await navigator.share({files:[arquivo]});a.textContent='Pronto. Toque em Próximo.'}else{el('a',{href:url,download:arquivo.name}).click();a.textContent='Salvo na pasta de downloads. Toque em Próximo.'}salvou=true}
   catch{if(++tentou>1)salvou=true;a.textContent='Ainda não foi salvo. Toque de novo para tentar.'}
   solta()};
-const copia=async(b,t)=>{const antes=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Segure o texto para copiar'}setTimeout(()=>b.textContent=antes,2500)};
+const copia=async(b,t)=>{if(b.textContent!=='Copiar')return;const antes=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado';b.closest('button').classList.add('copiado')}catch{b.textContent='Segure o texto para copiar'}setTimeout(()=>{b.textContent=antes;b.closest('button').classList.remove('copiado')},2500)};
 $('copiar').onclick=()=>{const s=$('copiar').querySelector('span');if(s.textContent==='Copiar')copia(s,$('legenda').textContent);copiou=true;solta()};
 FRASES.forEach(f=>{const b=el('button',{type:'button',textContent:'Copiar'});b.onclick=()=>copia(b,f.ja);$('frases').append(el('div',{className:'resp'},el('div',{},f.pt,el('small',{lang:'ja',textContent:f.ja})),b))});
 CREDITOS.forEach(c=>$('creditos').append(el('li',{textContent:c})));
