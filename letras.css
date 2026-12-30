@@ -46,19 +46,19 @@ html #final .pes.so{position:static}
 html button.copiado{background-color:#1a7f43!important;border-color:#1a7f43!important;color:#fff!important}html :is(.resp button,[id=copiar]){transition:background-color .2s,border-color .2s,color .2s,box-shadow .16s,translate .16s}
 
 /* Roteiros: a pergunta em cima, os seis assuntos embaixo, com uma cena real atrás. */
-#pgLista:has(#cenas){position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100dvh - 76px);box-sizing:border-box;padding:22px 18px calc(88px + env(safe-area-inset-bottom))!important;color:#fff;background:#0b1416}
+#pgLista:has(#cenas){position:relative;isolation:isolate;display:flex;flex-direction:column;height:calc(100dvh - 76px);min-height:calc(100dvh - 76px);box-sizing:border-box;padding:22px 18px calc(88px + env(safe-area-inset-bottom))!important;color:#fff;background:#0b1416}
 #cenas,#cenas div{position:absolute;inset:0}#cenas{z-index:-1;overflow:hidden}#cenas div{background:center/cover;opacity:0;transition:opacity .8s}#cenas .on{opacity:1}
 #cenas::after{content:"";position:absolute;inset:0;background:#040c0e99}
-#texto{flex:1;transition:opacity .2s,transform .2s}#texto.some{opacity:0;transform:translateY(-8px)}
+#texto{flex:1;min-height:0;overflow-y:auto;padding-bottom:12px;-webkit-mask:linear-gradient(#000 calc(100% - 12px),#0000);mask:linear-gradient(#000 calc(100% - 12px),#0000);transition:opacity .2s,transform .2s}#texto.some{opacity:0;transform:translateY(-8px)}
 #rcrenca{font-size:15px;margin:0!important;color:#fff!important}#rq{font-size:27px;line-height:1.2;margin:6px 0 12px;color:#fff}
 #rfrases p{font-size:18px;line-height:1.45;margin:0 0 8px}#rverso{font-size:16px;line-height:1.45;margin:14px 0 0!important;padding-top:12px;border-top:1px solid #ffffff66;color:#fff!important}#rverso b{display:block;margin-top:2px}
-#painel{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));margin:18px -18px 0;padding:12px 18px;background:#081012f7;border-radius:20px 20px 0 0}
+#painel{margin-top:12px}
 #grupos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#passa{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-#painel button{min-height:62px;border-radius:15px;border:1px solid #ffffff73;background:#ffffff1f;color:#fff;font:600 15px/1.15 Poppins,Montserrat,sans-serif;padding:6px 2px;box-shadow:0 6px 14px #0007;transition:translate .16s,background-color .2s,color .2s}
+#painel button{min-height:62px;border-radius:15px;border:1px solid #ffffff73;background:#040c0e80;color:#fff;font:600 15px/1.15 Poppins,Montserrat,sans-serif;padding:6px 2px;box-shadow:0 4px 10px #0005;transition:translate .16s,background-color .2s,color .2s}
 #grupos button{display:grid;justify-items:center;align-content:center;gap:4px}#grupos svg{width:23px;height:23px}
 #grupos [aria-pressed=true]{background:#fff;color:var(--pinho);translate:0 -3px}#painel button:active{translate:0 3px}
 #passa button{min-height:52px;font-size:17px}#painel #rprox{background:var(--sol);border-color:var(--sol)}#painel button:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){#cenas div,#texto{transition:none}}
-/* Tela baixa: botões menores; muito baixa: o painel deixa de ficar preso e vem depois do texto. */
-@media (max-height:760px){#pgLista:has(#cenas){padding-top:14px!important}#grupos svg{display:none}#painel button,#passa button{min-height:46px}#painel{padding:10px 18px;margin-top:12px}#grupos{gap:7px}#passa{margin-top:8px}#rq{font-size:24px;margin:4px 0 8px}#rfrases p{font-size:17px;line-height:1.38;margin-bottom:5px}#rverso{margin-top:9px!important;padding-top:8px}}
-@media (max-height:600px){#painel{position:static}}
+/* Tela baixa: botões menores; muito baixa: a página inteira rola. */
+@media (max-height:760px){#pgLista:has(#cenas){padding-top:14px!important}#grupos svg{display:none}#painel button,#passa button{min-height:46px}#painel{margin-top:6px}#grupos{gap:7px}#passa{margin-top:8px}#rq{font-size:24px;margin:4px 0 8px}#rfrases p{font-size:17px;line-height:1.38;margin-bottom:5px}#rverso{margin-top:9px!important;padding-top:8px}}
+@media (max-height:600px){#pgLista:has(#cenas){height:auto}#texto{overflow:visible;-webkit-mask:none;mask:none}}
